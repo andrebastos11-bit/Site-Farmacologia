@@ -2028,7 +2028,6 @@ header p { font-size: .82rem; }
 
             </div>
 
-            <button type="button" id="searchButton" class="search-submit">Pesquisar</button>
 
         </div>
 
@@ -5096,12 +5095,6 @@ document.getElementById('homeButton').addEventListener('click', () => {
     if (!painelATC.hidden) definirVisibilidadeATC(false);
     document.getElementById('homeButton').focus({preventScroll:true});
 });
-document.getElementById('searchButton').addEventListener('click', evento => {
-    evento.stopPropagation();
-    pesquisar();
-    searchBar.focus();
-});
-
 document.querySelectorAll('[data-dialog]').forEach(botao => {
     botao.addEventListener('click', () => document.getElementById(botao.dataset.dialog).showModal());
 });
