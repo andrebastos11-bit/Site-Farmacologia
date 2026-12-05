@@ -581,3 +581,40 @@ header h1{font-size:clamp(1.265rem,1.705vw,1.815rem)}
 header p{font-size:1.08rem}
 @media(min-width:951px){header p{font-size:1.0152rem}}
 @media(max-width:700px){header p{font-size:.972rem}}
+
+/* A pesquisa ocupa a linha disponível quando o painel ATC está aberto. */
+@media(max-width:600px){.search-area:has(#showATC[hidden]) .search-wrapper{grid-column:1 / -1}}
+
+/* Ícones vetoriais dos indicadores, com as dimensões compactas existentes. */
+.metric-icon svg{display:block;width:68%;height:68%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.metric-blue .metric-icon{color:#007b9e}
+.metric-teal .metric-icon{color:#008b8a}
+.metric-green .metric-icon{color:#098d51}
+.metric-purple{background:#fff;box-shadow:0 5px 13px #204a660d}
+.metric-purple .metric-icon{color:#587b91;opacity:1}
+
+/* Resultados de pesquisa compactos, com texto longo em várias linhas. */
+.search-result{min-height:46px;padding:4px 12px;align-items:center;gap:12px}
+.search-result>div:first-child{min-width:0;flex:1;overflow-wrap:anywhere}
+.search-result-name{margin:0;line-height:1.2}
+.search-result-sub{line-height:1.2;overflow-wrap:anywhere}
+.search-group-more{flex:none;line-height:1.2}
+@media(max-width:600px){
+  .consultation-column>.search-area{position:relative}
+  .search-wrapper{position:static}
+  .search-results{top:56px;left:5px;right:5px}
+  .search-result{gap:7px;padding-left:9px;padding-right:9px}
+  .search-group-more{max-width:38%;white-space:normal;text-align:right}
+}
+
+/* Margem da ilustração no cartão inicial com a árvore aberta. */
+@media(min-width:951px){.workspace:not(.atc-collapsed) .welcome-art{max-width:calc(100% - 32px)}}
+
+/* Resumo e realce discreto na lista de pesquisa. */
+.search-summary{padding:7px 12px;border-bottom:1px solid #e6edf3;background:#f5fafc;color:#4b6578;font-size:.75rem;line-height:1.3}
+.search-result mark{background:#d2f3f5;color:inherit;border-radius:3px;padding:0 1px}
+
+/* A camada protege o fundo enquanto a lista de pesquisa está aberta. */
+.search-overlay{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(8,38,57,.11);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity 180ms ease}
+.search-overlay.is-active{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.search-overlay{transition:none}}

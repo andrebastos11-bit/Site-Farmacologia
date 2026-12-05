@@ -1948,7 +1948,7 @@ header p { font-size: .82rem; }
 .rcm-original-all pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.6; margin: 0 0 14px; }
 
 </style>
-<link rel="stylesheet" href="medrelance-design.css?v=atc-cabecalho-20261205">
+<link rel="stylesheet" href="medrelance-design.css?v=pesquisa-overlay-local-20261205">
 
 </head>
 
@@ -1980,10 +1980,15 @@ header p { font-size: .82rem; }
      CONTEÚDO
 ===================================================== -->
 
+<div id="searchOverlay" class="search-overlay" aria-hidden="true"></div>
 <div class="workspace atc-collapsed">
 
 
     <aside class="atc-panel" id="atcPanel" hidden>
+
+        <button type="button" class="atc-toggle atc-toggle-hide" id="hideATC" aria-label="Fechar classificação ATC" title="Fechar classificação ATC" aria-controls="atcPanel" aria-expanded="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
 
         <h2>
             Classificação ATC
@@ -2009,7 +2014,7 @@ header p { font-size: .82rem; }
                     class="search-box"
                     type="text"
                     autocomplete="off"
-                    placeholder="Pesquisar por medicamento, substância ativa, ATC ou número de registo"
+                    placeholder="Pesquisar por medicamento, substância ativa ou número de registo"
                 >
 
                 <span class="search-icon">
@@ -2028,10 +2033,10 @@ header p { font-size: .82rem; }
         </div>
 
         <section class="metrics" aria-label="Resumo da base de dados">
-            <div class="metric metric-blue" title="Valores distintos do campo substância ativa, incluindo associações como um único valor."><span class="metric-icon" aria-hidden="true">⚗</span><span><span class="metric-label">Substâncias ativas</span><strong id="metricSubstances">—</strong></span></div>
-            <div class="metric metric-teal" title="Nomes distintos de medicamentos, ignorando maiúsculas e espaços exteriores."><span class="metric-icon" aria-hidden="true">◉</span><span><span class="metric-label">Medicamentos</span><strong id="metricMedicines">—</strong></span></div>
-            <div class="metric metric-green" title="Número de registos no JSON, incluindo duplicados; não equivale a apresentações confirmadas."><span class="metric-icon" aria-hidden="true">▣</span><span><span class="metric-label">Apresentações</span><strong id="metricRecords">—</strong></span></div>
-            <div class="metric metric-purple" title="Data de atualização da base de dados MedRelance; não representa validação clínica individual."><span class="metric-icon" aria-hidden="true">▦</span><span><span class="metric-label">Atualizado em</span><strong id="metricDate"><time datetime="2026-12-05">05/12/2026</time></strong></span></div>
+            <div class="metric metric-blue" role="group" aria-label="Substâncias ativas" aria-describedby="metricSubstancesDescription"><span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 22h14l2.2 3.8c.5.9-.1 1.7-1.1 1.7H7.9c-1 0-1.6-.8-1.1-1.7Z" fill="#20c7dd" stroke="none"/><path d="M12 3h8M13 3v9L5.5 25a2.6 2.6 0 0 0 2.3 4h16.4a2.6 2.6 0 0 0 2.3-4L19 12V3"/><circle cx="13" cy="24.7" r="1" fill="#fff" stroke="none"/><circle cx="19" cy="24.7" r="1" fill="#fff" stroke="none"/></svg></span><span><span class="metric-label">Substâncias ativas</span><strong id="metricSubstances">—</strong></span><span class="visually-hidden" id="metricSubstancesDescription">Valores distintos do campo substância ativa, incluindo associações como um único valor.</span></div>
+            <div class="metric metric-teal" role="group" aria-label="Medicamentos" aria-describedby="metricMedicinesDescription"><span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 14h26c0 8-4.8 13-13 13S3 22 3 14ZM10 29h12M16 14l9-10a2.5 2.5 0 0 1 3.5 3.5L22 14M16 17v6m-3-3h6"/></svg></span><span><span class="metric-label">Medicamentos</span><strong id="metricMedicines">—</strong></span><span class="visually-hidden" id="metricMedicinesDescription">Nomes distintos de medicamentos, ignorando maiúsculas e espaços exteriores.</span></div>
+            <div class="metric metric-green" role="group" aria-label="Apresentações" aria-describedby="metricRecordsDescription"><span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><g transform="rotate(40 11 15)"><path d="M6 14h10v5a5 5 0 0 1-10 0Z" fill="#28c77b" stroke="none"/><rect x="6" y="3" width="10" height="21" rx="5"/><path d="M6 14h10"/></g><circle cx="24" cy="23.5" r="4.7"/><path d="m20.7 26.8 6.6-6.6"/></svg></span><span><span class="metric-label">Apresentações</span><strong id="metricRecords">—</strong></span><span class="visually-hidden" id="metricRecordsDescription">Número de registos no JSON, incluindo duplicados; não equivale a apresentações confirmadas.</span></div>
+            <div class="metric metric-purple" role="group" aria-label="Atualizado em" aria-describedby="metricDateDescription"><span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="23" rx="3"/><path d="M10 3v6M22 3v6M4 12h24M10 17h1m4.5 0h1m4.5 0h1M10 21h1m4.5 0h1m4.5 0h1M10 25h1m4.5 0h1m4.5 0h1"/></svg></span><span><span class="metric-label">Atualizado em</span><strong id="metricDate"><time datetime="2026-12-05">05/12/2026</time></strong></span><span class="visually-hidden" id="metricDateDescription">Data de atualização da base de dados MedRelance; não representa validação clínica individual.</span></div>
         </section>
 
     <main class="medicine-panel">
@@ -3082,6 +3087,28 @@ const searchResults =
         "searchResults"
     );
 
+const searchOverlay = document.getElementById("searchOverlay");
+const searchArea = searchBar.closest(".search-area");
+
+function posicionarOverlayPesquisa() {
+    if (!searchResults.classList.contains("visivel")) return;
+    searchOverlay.style.top = Math.max(0, searchArea.getBoundingClientRect().bottom) + "px";
+}
+
+window.addEventListener("resize", posicionarOverlayPesquisa);
+window.addEventListener("scroll", posicionarOverlayPesquisa, true);
+window.visualViewport?.addEventListener("resize", posicionarOverlayPesquisa);
+window.visualViewport?.addEventListener("scroll", posicionarOverlayPesquisa);
+new ResizeObserver(posicionarOverlayPesquisa).observe(searchArea);
+
+document.addEventListener("click", evento => {
+    if (searchResults.classList.contains("visivel") && !searchArea.contains(evento.target)) {
+        evento.preventDefault();
+        evento.stopImmediatePropagation();
+        fecharResultadosPesquisa();
+    }
+}, true);
+
 
 searchBar.setAttribute("role", "combobox");
 searchBar.setAttribute("aria-label", "Pesquisar medicamentos");
@@ -3128,6 +3155,8 @@ function prepararOpcaoPesquisa(opcao, acao) {
 function mostrarResultadosPesquisa() {
     searchResults.classList.add("visivel");
     searchBar.setAttribute("aria-expanded", "true");
+    posicionarOverlayPesquisa();
+    searchOverlay.classList.add("is-active");
 }
 
 searchBar.addEventListener("input", pesquisar);
@@ -3182,6 +3211,52 @@ searchBar.addEventListener("keydown", evento => {
     }
 });
 
+// Criar o realce com nós de texto, preservando acentos e sem interpretar HTML.
+function realcarPesquisa(elemento, valor, termo, ignorarSeparadores = false) {
+    const texto = String(valor || "");
+    const caracteres = [...texto];
+    let chave = "";
+    const origens = [];
+    caracteres.forEach((caractere, indice) => {
+        const parte = ignorarSeparadores ? normPesquisa(caractere) : norm(caractere);
+        for (let i = 0; i < parte.length; i++) origens.push(indice);
+        chave += parte;
+    });
+    const procura = ignorarSeparadores ? normPesquisa(termo) : norm(termo);
+    const realcados = new Set();
+    if (procura) {
+        let posicao = 0;
+        while ((posicao = chave.indexOf(procura, posicao)) !== -1) {
+            for (let i = origens[posicao]; i <= origens[posicao + procura.length - 1]; i++) realcados.add(i);
+            posicao += procura.length;
+        }
+    }
+    let inicio = 0;
+    while (inicio < caracteres.length) {
+        const realcado = realcados.has(inicio);
+        let fim = inicio + 1;
+        while (fim < caracteres.length && realcados.has(fim) === realcado) fim++;
+        const textoGrupo = caracteres.slice(inicio, fim).join("");
+        if (realcado) {
+            const marca = document.createElement("mark");
+            marca.textContent = textoGrupo;
+            elemento.appendChild(marca);
+        } else elemento.appendChild(document.createTextNode(textoGrupo));
+        inicio = fim;
+    }
+}
+
+function relevanciaPesquisa(grupo, termo) {
+    const nome = norm(grupo.nome).trim();
+    const termoCompacto = normPesquisa(termo);
+    const compacto = termoCompacto && /[\-‐‑‒–—]/.test(grupo.nome || "") ? normPesquisa(nome) : "";
+    if (nome === termo || (compacto && compacto === termoCompacto)) return 0;
+    if (nome.startsWith(termo) || (compacto && compacto.startsWith(termoCompacto))) return 1;
+    if (nome.includes(termo) || (compacto && compacto.includes(termoCompacto))) return 2;
+    if (norm(grupo.substancia).includes(termo)) return 3;
+    return 4; // ATC ou número de registo.
+}
+
 function pesquisar() {
     ativarOpcaoPesquisa(null);
     searchResults.innerHTML = "";
@@ -3197,17 +3272,47 @@ function pesquisar() {
             .some(valor => norm(valor).includes(termo)) ||
           (/[\-‐‑‒–—]/.test(med.nome_medicamento || '') && !!normPesquisa(termo) &&
             normPesquisa(med.nome_medicamento).includes(normPesquisa(termo))));
-    const grupos = gruposDeMedicamentos(lista).slice(0, 12);
+    const grupos = gruposDeMedicamentos(lista).sort((a, b) =>
+        relevanciaPesquisa(a, termo) - relevanciaPesquisa(b, termo) ||
+        a.nome.localeCompare(b.nome, "pt") || String(a.substancia || "").localeCompare(String(b.substancia || ""), "pt"));
+    const cabecalho = document.createElement("div");
+    cabecalho.className = "search-summary";
+    cabecalho.setAttribute("role", "presentation");
+    const totalGrupos = grupos.length;
+    cabecalho.textContent = `${totalGrupos} ${totalGrupos === 1 ? "grupo de medicamento" : "grupos de medicamentos"} · ${lista.length} ${lista.length === 1 ? "registo de apresentação" : "registos de apresentações"}`;
+    searchResults.appendChild(cabecalho);
     if (!grupos.length) {
-        searchResults.innerHTML = '<div class="sem-resultados" role="status">' +
-            (numerica ? "Nenhum medicamento encontrado para este número de registo" : "Nenhum medicamento encontrado.") + '</div>';
+        const vazio = document.createElement("div");
+        vazio.className = "sem-resultados";
+        vazio.setAttribute("role", "status");
+        vazio.textContent = numerica ? "Nenhum medicamento encontrado para este número de registo" : "Nenhum medicamento encontrado.";
+        searchResults.appendChild(vazio);
         mostrarResultadosPesquisa();
         return;
     }
     grupos.forEach(grupo => {
         const linha = document.createElement("div");
         linha.className = "search-result";
-        linha.innerHTML = `<div><div class="search-result-name">${esc(grupo.nome)}</div><div class="search-result-sub">${esc(grupo.substancia || "")}${grupo.meds.length === 1 && grupo.meds[0].forma_farmaceutica ? " · " + esc(grupo.meds[0].forma_farmaceutica) : ""}</div></div><div class="search-group-more">${grupo.meds.length === 1 ? "Ver ficha" : grupo.meds.length + ' apresentações <span class="search-expand-arrow" aria-hidden="true">▾</span>'}</div>`;
+        const conteudo = document.createElement("div");
+        const nome = document.createElement("div");
+        nome.className = "search-result-name";
+        realcarPesquisa(nome, grupo.nome, termo, !norm(grupo.nome).includes(termo) && /[\-‐‑‒–—]/.test(grupo.nome || ""));
+        const descricao = document.createElement("div");
+        descricao.className = "search-result-sub";
+        realcarPesquisa(descricao, grupo.substancia, termo);
+        if (grupo.meds.length === 1 && grupo.meds[0].forma_farmaceutica) descricao.appendChild(document.createTextNode(" · " + grupo.meds[0].forma_farmaceutica));
+        conteudo.append(nome, descricao);
+        const mais = document.createElement("div");
+        mais.className = "search-group-more";
+        mais.textContent = grupo.meds.length === 1 ? "Ver ficha" : grupo.meds.length + " apresentações ";
+        if (grupo.meds.length > 1) {
+            const seta = document.createElement("span");
+            seta.className = "search-expand-arrow";
+            seta.setAttribute("aria-hidden", "true");
+            seta.textContent = "▾";
+            mais.appendChild(seta);
+        }
+        linha.append(conteudo, mais);
         searchResults.appendChild(linha);
         if (grupo.meds.length === 1) {
             prepararOpcaoPesquisa(linha, () => escolherApresentacao(grupo.meds[0]));
@@ -3248,6 +3353,7 @@ function pesquisar() {
 function fecharResultadosPesquisa() {
     ativarOpcaoPesquisa(null);
     searchResults.classList.remove("visivel");
+    searchOverlay.classList.remove("is-active");
     searchBar.setAttribute("aria-expanded", "false");
 }
 
@@ -4899,6 +5005,7 @@ function irParaSecao(
 
 // Alternar a visibilidade sem reconstruir a árvore nem a ficha.
 const painelATC = document.getElementById("atcPanel");
+const ocultarATC = document.getElementById("hideATC");
 const mostrarATC = document.getElementById("showATC");
 const areaTrabalho = document.querySelector(".workspace");
 let scrollATCGuardado = 0;
@@ -4906,21 +5013,22 @@ let animacaoATC = null;
 function definirVisibilidadeATC(visivel) {
     if (!visivel) scrollATCGuardado = painelATC.scrollTop;
     painelATC.hidden = !visivel;
-    mostrarATC.setAttribute("aria-label", (visivel ? "Ocultar" : "Mostrar") + " classificação ATC");
-    mostrarATC.title = (visivel ? "Ocultar" : "Mostrar") + " classificação ATC";
+    mostrarATC.hidden = visivel;
     areaTrabalho.classList.toggle("atc-collapsed", !visivel);
     mostrarATC.setAttribute("aria-expanded", String(visivel));
+    ocultarATC.setAttribute("aria-expanded", String(visivel));
     clearTimeout(animacaoATC);
     areaTrabalho.classList.remove("atc-changing");
     if (visivel) painelATC.scrollTop = scrollATCGuardado;
-    mostrarATC.focus({preventScroll: true});
+    (visivel ? ocultarATC : mostrarATC).focus({preventScroll: true});
     ajustarAlturaSugestoes();
     requestAnimationFrame(() => {
         areaTrabalho.classList.add("atc-changing");
         animacaoATC = setTimeout(() => areaTrabalho.classList.remove("atc-changing"), 180);
     });
 }
-mostrarATC.addEventListener("click", () => definirVisibilidadeATC(painelATC.hidden));
+mostrarATC.addEventListener("click", () => definirVisibilidadeATC(true));
+ocultarATC.addEventListener("click", () => definirVisibilidadeATC(false));
 
 // Limitar a lista à altura realmente disponível abaixo da pesquisa.
 function ajustarAlturaSugestoes() {
