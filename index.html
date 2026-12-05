@@ -1948,7 +1948,7 @@ header p { font-size: .82rem; }
 .rcm-original-all pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.6; margin: 0 0 14px; }
 
 </style>
-<link rel="stylesheet" href="medrelance-design.css?v=ecg-relance-completo-20261205">
+<link rel="stylesheet" href="medrelance-design.css?v=atc-cabecalho-20261205">
 
 </head>
 
@@ -1980,14 +1980,10 @@ header p { font-size: .82rem; }
      CONTEÚDO
 ===================================================== -->
 
-<div class="workspace">
+<div class="workspace atc-collapsed">
 
 
-    <aside class="atc-panel" id="atcPanel">
-
-        <button type="button" class="atc-toggle atc-toggle-hide" id="hideATC" aria-label="Ocultar classificação ATC" title="Ocultar classificação ATC" aria-controls="atcPanel" aria-expanded="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-        </button>
+    <aside class="atc-panel" id="atcPanel" hidden>
 
         <h2>
             Classificação ATC
@@ -2002,8 +1998,8 @@ header p { font-size: .82rem; }
 
         <div class="search-area">
 
-            <button type="button" class="atc-toggle" id="showATC" aria-label="Mostrar classificação ATC" title="Mostrar classificação ATC" aria-controls="atcPanel" aria-expanded="false" hidden>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            <button type="button" class="atc-toggle" id="showATC" aria-label="Mostrar classificação ATC" title="Mostrar classificação ATC" aria-controls="atcPanel" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg><span>Classificação ATC</span>
             </button>
 
             <div class="search-wrapper">
@@ -2034,7 +2030,7 @@ header p { font-size: .82rem; }
         <section class="metrics" aria-label="Resumo da base de dados">
             <div class="metric metric-blue" title="Valores distintos do campo substância ativa, incluindo associações como um único valor."><span class="metric-icon" aria-hidden="true">⚗</span><span><span class="metric-label">Substâncias ativas</span><strong id="metricSubstances">—</strong></span></div>
             <div class="metric metric-teal" title="Nomes distintos de medicamentos, ignorando maiúsculas e espaços exteriores."><span class="metric-icon" aria-hidden="true">◉</span><span><span class="metric-label">Medicamentos</span><strong id="metricMedicines">—</strong></span></div>
-            <div class="metric metric-green" title="Número de registos no JSON, incluindo duplicados; não equivale a apresentações confirmadas."><span class="metric-icon" aria-hidden="true">▣</span><span><span class="metric-label">Registos na base</span><strong id="metricRecords">—</strong></span></div>
+            <div class="metric metric-green" title="Número de registos no JSON, incluindo duplicados; não equivale a apresentações confirmadas."><span class="metric-icon" aria-hidden="true">▣</span><span><span class="metric-label">Apresentações</span><strong id="metricRecords">—</strong></span></div>
             <div class="metric metric-purple" title="Data de atualização da base de dados MedRelance; não representa validação clínica individual."><span class="metric-icon" aria-hidden="true">▦</span><span><span class="metric-label">Atualizado em</span><strong id="metricDate"><time datetime="2026-12-05">05/12/2026</time></strong></span></div>
         </section>
 
@@ -4903,7 +4899,6 @@ function irParaSecao(
 
 // Alternar a visibilidade sem reconstruir a árvore nem a ficha.
 const painelATC = document.getElementById("atcPanel");
-const ocultarATC = document.getElementById("hideATC");
 const mostrarATC = document.getElementById("showATC");
 const areaTrabalho = document.querySelector(".workspace");
 let scrollATCGuardado = 0;
@@ -4911,22 +4906,21 @@ let animacaoATC = null;
 function definirVisibilidadeATC(visivel) {
     if (!visivel) scrollATCGuardado = painelATC.scrollTop;
     painelATC.hidden = !visivel;
-    mostrarATC.hidden = visivel;
+    mostrarATC.setAttribute("aria-label", (visivel ? "Ocultar" : "Mostrar") + " classificação ATC");
+    mostrarATC.title = (visivel ? "Ocultar" : "Mostrar") + " classificação ATC";
     areaTrabalho.classList.toggle("atc-collapsed", !visivel);
-    ocultarATC.setAttribute("aria-expanded", String(visivel));
     mostrarATC.setAttribute("aria-expanded", String(visivel));
     clearTimeout(animacaoATC);
     areaTrabalho.classList.remove("atc-changing");
     if (visivel) painelATC.scrollTop = scrollATCGuardado;
-    (visivel ? ocultarATC : mostrarATC).focus({preventScroll: true});
+    mostrarATC.focus({preventScroll: true});
     ajustarAlturaSugestoes();
     requestAnimationFrame(() => {
         areaTrabalho.classList.add("atc-changing");
         animacaoATC = setTimeout(() => areaTrabalho.classList.remove("atc-changing"), 180);
     });
 }
-ocultarATC.addEventListener("click", () => definirVisibilidadeATC(false));
-mostrarATC.addEventListener("click", () => definirVisibilidadeATC(true));
+mostrarATC.addEventListener("click", () => definirVisibilidadeATC(painelATC.hidden));
 
 // Limitar a lista à altura realmente disponível abaixo da pesquisa.
 function ajustarAlturaSugestoes() {
@@ -4991,7 +4985,7 @@ document.getElementById('homeButton').addEventListener('click', () => {
     destinoNavegacaoSecao = null;
     painelLeitura.scrollTop = 0;
     painelATC.scrollTop = 0;
-    if (painelATC.hidden) definirVisibilidadeATC(true);
+    if (!painelATC.hidden) definirVisibilidadeATC(false);
     document.getElementById('homeButton').focus({preventScroll:true});
 });
 document.getElementById('searchButton').addEventListener('click', evento => {
