@@ -13,10 +13,10 @@
 <title>MedRelance</title>
 <meta name="description" content="Consulte informação sobre medicamentos de forma rápida e intuitiva. Pesquise por nome, substância ativa e classificação ATC e explore informação farmacológica e clínica organizada.">
 <meta name="application-name" content="MedRelance">
-<link rel="icon" type="image/x-icon" href="favicon.ico?v=3">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
-<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=3">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
 
 
 <style>
@@ -1948,6 +1948,7 @@ header p { font-size: .82rem; }
 .rcm-original-all pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.6; margin: 0 0 14px; }
 
 </style>
+<link rel="stylesheet" href="medrelance-design.css?v=logo-20261205b">
 
 </head>
 
@@ -1957,6 +1958,8 @@ header p { font-size: .82rem; }
 
 <header>
 
+    <div class="brand-bar"><button class="brand-home" id="homeButton" type="button" aria-label="MedRelance, voltar à página inicial"><span class="brand-turn" aria-hidden="true"><span class="brand-side brand-front"><svg class="brand-mark" viewBox="0 0 39 39" aria-hidden="true"><defs><linearGradient id="brandCapsule" x1="0" y1="0" x2="1" y2="0"><stop offset="50%" stop-color="#00d0e6"/><stop offset="50%" stop-color="#fff"/></linearGradient></defs><g transform="rotate(-45 19.5 19.5)"><circle cx="19.5" cy="19.5" r="17" fill="none" stroke="#fff" stroke-width="5"/><rect x="16" y="32" width="7" height="18" rx="3.5" fill="#fff"/><rect x="11" y="15" width="19" height="10" rx="5" fill="url(#brandCapsule)"/></g></svg></span><span class="brand-side brand-back"><svg class="brand-mark" viewBox="0 0 39 39" aria-hidden="true"><g transform="rotate(-45 19.5 19.5)"><circle cx="19.5" cy="19.5" r="17" fill="none" stroke="#fff" stroke-width="5"/><rect x="16" y="32" width="7" height="18" rx="3.5" fill="#fff"/><rect x="11" y="15" width="19" height="10" rx="5" fill="url(#brandCapsule)"/></g></svg></span></span><span class="brand-wordmark" aria-hidden="true"><svg viewBox="570 235 1410 230" preserveAspectRatio="xMidYMid meet"><image href="Imagens/medrelance-marca-completa.png" width="2172" height="724" /></svg></span></button><nav class="header-nav" aria-label="Navegação principal"><button type="button" data-dialog="aboutDialog"><span class="nav-symbol" aria-hidden="true">i</span> Sobre</button><button type="button" data-dialog="helpDialog"><span class="nav-symbol" aria-hidden="true">?</span> Ajuda</button><label class="language-picker"><svg class="nav-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3 3-3 15 0 18M12 3c3 3 3 15 0 18M5 7h14M5 17h14"/></svg><span class="visually-hidden">Idioma</span><select aria-label="Idioma"><option value="pt" selected>PT</option></select></label></nav></div>
+
     <h1>
         Base de Dados de Medicamentos
     </h1>
@@ -1965,7 +1968,12 @@ header p { font-size: .82rem; }
         Consulta rápida de informação farmacológica e clínica
     </p>
 
+    <svg class="header-wave" aria-hidden="true" viewBox="0 0 1440 150" preserveAspectRatio="none"><defs><linearGradient id="waveBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#008ed1"/><stop offset=".48" stop-color="#00609d"/><stop offset="1" stop-color="#013555"/></linearGradient><linearGradient id="waveCyan" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#00538b"/><stop offset=".48" stop-color="#00afc8"/><stop offset="1" stop-color="#07e0df"/></linearGradient><linearGradient id="waveLight" x1="0" x2="1"><stop stop-color="#009bf0" stop-opacity=".3"/><stop offset=".25" stop-color="#27edff"/><stop offset=".55" stop-color="#14dce8" stop-opacity=".42"/><stop offset=".9" stop-color="#5bffff"/><stop offset="1" stop-color="#00cfdc" stop-opacity=".35"/></linearGradient><filter id="waveGlow" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="3"/></filter></defs><path d="M0 38 C180 78 290 145 510 155 C760 167 1010 144 1165 75 C1280 22 1365 4 1440 0 L1440 150 H0 Z" fill="url(#waveBlue)" opacity=".65"/><path d="M0 80 C155 34 225 72 375 120 C590 190 940 158 1115 103 C1242 62 1320 40 1440 44 V150 H0 Z" fill="#003651" opacity=".72"/><path d="M0 37 C160 70 320 144 520 153 C755 164 1010 144 1165 72 C1280 18 1370 2 1440 0 V52 C1320 48 1235 79 1135 112 C950 174 640 174 450 140 C280 110 130 55 0 83 Z" fill="url(#waveCyan)" opacity=".86"/><path d="M0 38 C180 78 290 145 510 155 C760 167 1010 144 1165 75 C1280 22 1365 4 1440 0" fill="none" stroke="#00edff" stroke-width="6" opacity=".65" filter="url(#waveGlow)"/><path d="M0 38 C180 78 290 145 510 155 C760 167 1010 144 1165 75 C1280 22 1365 4 1440 0" fill="none" stroke="url(#waveLight)" stroke-width="2.5"/><g fill="none" stroke="#15b8dd" stroke-width="1" opacity=".24"><path d="M1020 150 C1200 102 1305 55 1440 60"/><path d="M1060 150 C1220 104 1310 66 1440 69"/><path d="M1100 150 C1240 110 1320 77 1440 79"/><path d="M1140 150 C1260 117 1330 88 1440 89"/></g></svg>
+
 </header>
+
+<dialog id="aboutDialog" aria-labelledby="aboutTitle"><form method="dialog"><button class="dialog-close" aria-label="Fechar">×</button></form><h2 id="aboutTitle">Sobre o MedRelance</h2><p>O MedRelance organiza informação sobre medicamentos para consulta por nome, substância ativa, número de registo e classificação ATC.</p></dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><form method="dialog"><button class="dialog-close" aria-label="Fechar">×</button></form><h2 id="helpTitle">Ajuda</h2><p>Pesquise pelo nome, substância ativa, número de registo ou código ATC. Também pode explorar os grupos da classificação ATC e selecionar um medicamento para abrir a sua ficha.</p><p>Selecione o logótipo para voltar à página inicial e limpar a pesquisa e as seleções.</p></dialog>
 
 
 <!-- =====================================================
@@ -1984,10 +1992,6 @@ header p { font-size: .82rem; }
         <h2>
             Classificação ATC
         </h2>
-
-        <div class="atc-help">
-            Explore a classificação ATC e selecione uma substância para consultar os medicamentos.
-        </div>
 
         <div id="atcTree"></div>
 
@@ -2009,11 +2013,11 @@ header p { font-size: .82rem; }
                     class="search-box"
                     type="text"
                     autocomplete="off"
-                    placeholder="Pesquisar por medicamento, substância ativa ou número de registo..."
+                    placeholder="Pesquisar por medicamento, substância ativa, ATC ou número de registo..."
                 >
 
                 <span class="search-icon">
-                    ⌕
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
                 </span>
 
                 <div
@@ -2023,26 +2027,24 @@ header p { font-size: .82rem; }
 
             </div>
 
+            <button type="button" id="searchButton" class="search-submit">Pesquisar</button>
+
         </div>
+
+        <section class="metrics" aria-label="Resumo da base de dados">
+            <div class="metric metric-blue" title="Valores distintos do campo substância ativa, incluindo associações como um único valor."><span class="metric-icon" aria-hidden="true">⚗</span><span><span class="metric-label">Substâncias ativas</span><strong id="metricSubstances">—</strong></span></div>
+            <div class="metric metric-teal" title="Nomes distintos de medicamentos, ignorando maiúsculas e espaços exteriores."><span class="metric-icon" aria-hidden="true">◉</span><span><span class="metric-label">Medicamentos</span><strong id="metricMedicines">—</strong></span></div>
+            <div class="metric metric-green" title="Número de registos no JSON, incluindo duplicados; não equivale a apresentações confirmadas."><span class="metric-icon" aria-hidden="true">▣</span><span><span class="metric-label">Registos na base</span><strong id="metricRecords">—</strong></span></div>
+            <div class="metric metric-purple" title="Data de atualização da base de dados MedRelance; não representa validação clínica individual."><span class="metric-icon" aria-hidden="true">▦</span><span><span class="metric-label">Atualizado em</span><strong id="metricDate"><time datetime="2026-12-05">05/12/2026</time></strong></span></div>
+        </section>
 
     <main class="medicine-panel">
 
         <div id="detalhe-medicamento">
 
-            <div class="empty-state">
-
-                <div class="empty-state-icon">
-                    💊
-                </div>
-
-                <strong>
-                    Selecione um medicamento
-                </strong>
-
-                <span>
-                    Pesquise por nome, substância ativa ou número de registo.
-                </span>
-
+            <div class="welcome-panel" id="welcomePanel">
+                <div class="welcome-copy"><h2>Encontre e consulte medicamentos de forma rápida e fiável.</h2><p>Aceda a informação sobre medicamentos, substâncias ativas, classificação ATC e propriedades farmacológicas e clínicas.</p><ul><li>Informação farmacológica e clínica organizada</li><li>Consulta por ATC, substância ativa ou medicamento</li><li>Pesquisa rápida e resultados relevantes</li></ul></div>
+                <svg class="welcome-art" viewBox="0 0 560 460" role="img" aria-label="Ilustração de uma lupa sobre uma cápsula"><defs><linearGradient id="artbg" x2="1" y2="1"><stop stop-color="#b5e7f6"/><stop offset="1" stop-color="#0099b7"/></linearGradient><linearGradient id="capsule" x2="1" y2="1"><stop stop-color="#16e1ed"/><stop offset="1" stop-color="#0075a6"/></linearGradient><filter id="shadow"><feDropShadow dx="5" dy="12" stdDeviation="9" flood-color="#07506a" flood-opacity=".25"/></filter></defs><circle cx="300" cy="210" r="210" fill="url(#artbg)" opacity=".55"/><g fill="none" stroke="#fff" stroke-width="2" opacity=".8"><path d="M102 91h51l25 43-25 43h-51l-25-43zM357 42h51l25 43-25 43h-51l-25-43zM438 162h51l25 43-25 43h-51l-25-43z"/><path d="M117 135h40m-20-20v40M365 85h34m-17-17v34M453 194l25 22m0-22l-25 22"/></g><g filter="url(#shadow)"><path d="M356 301 465 402" stroke="#073b60" stroke-width="39" stroke-linecap="round"/><path d="M362 303 457 394" stroke="#087ba5" stroke-width="19" stroke-linecap="round"/><circle cx="259" cy="204" r="130" fill="#d5f4fb" stroke="#073b60" stroke-width="13"/><circle cx="259" cy="204" r="119" fill="#f2fcff" fill-opacity=".56" stroke="#18b9d1" stroke-width="5"/><g transform="rotate(40 259 204)"><rect x="220" y="137" width="78" height="136" rx="39" fill="#fff"/><path d="M220 206h78v28a39 39 0 0 1-78 0z" fill="url(#capsule)"/><path d="M231 221v22" stroke="#bffaff" stroke-width="5" stroke-linecap="round"/></g></g><ellipse cx="89" cy="374" rx="56" ry="17" fill="#fff" opacity=".9"/><ellipse cx="152" cy="405" rx="48" ry="15" fill="#fff" opacity=".8"/></svg>
             </div>
 
         </div>
@@ -2160,6 +2162,11 @@ function norm(valor) {
             ""
         );
 
+}
+
+// Chave adicional usada exclusivamente para nomes que contêm hífen.
+function normPesquisa(valor) {
+    return norm(valor).replace(/[\s\-‐‑‒–—]+/g, '');
 }
 
 
@@ -2322,6 +2329,8 @@ async function carregarDados() {
         construirDadosATC();
 
         renderizarArvore();
+
+        atualizarMetricas();
 
 
     } catch (erro) {
@@ -2722,6 +2731,11 @@ function clicarNoATC(
         fecharRamo(
             wrapper
         );
+
+        // Ao fechar o último ramo, mostrar novamente o início da árvore.
+        if (!document.querySelector('#atcTree .atc-node.open, #atcTree .atc-node.show-products')) {
+            document.getElementById('atcPanel').scrollTop = 0;
+        }
 
     } else {
 
@@ -3188,7 +3202,10 @@ function pesquisar() {
     const numerica = /^\d{7}$/.test(termo);
     const lista = medicamentos.filter(med => numerica
         ? correspondeNumeroRegisto(med, termo)
-        : norm([med.nome_medicamento, med.substancia_ativa].join(" ")).includes(termo));
+        : [med.nome_medicamento, med.substancia_ativa, med.atc, ...(med.atc_niveis || []).filter(Boolean).map(n => n.codigo)]
+            .some(valor => norm(valor).includes(termo)) ||
+          (/[\-‐‑‒–—]/.test(med.nome_medicamento || '') && !!normPesquisa(termo) &&
+            normPesquisa(med.nome_medicamento).includes(normPesquisa(termo))));
     const grupos = gruposDeMedicamentos(lista).slice(0, 12);
     if (!grupos.length) {
         searchResults.innerHTML = '<div class="sem-resultados" role="status">' +
@@ -3314,6 +3331,8 @@ window.addEventListener("resize", atualizarIdentidadeCompacta);
 function selecionarMedicamento(
     med
 ) {
+
+    document.querySelector('.metrics').hidden = true;
 
     medicamentoSelecionado =
         med;
@@ -4964,6 +4983,103 @@ const observadorColunaConsulta = new ResizeObserver(ajustarAlturaSugestoes);
 observadorColunaConsulta.observe(document.querySelector(".consultation-column"));
 window.visualViewport?.addEventListener("resize", ajustarAlturaSugestoes);
 ajustarAlturaSugestoes();
+
+// Os valores representam campos distintos e linhas da base, não apresentações validadas.
+function atualizarMetricas() {
+    const distintos = campo => new Set(medicamentos.map(m => norm(String(m[campo] || '').trim())).filter(Boolean)).size;
+    // O Intl em alguns navegadores não agrupa números de quatro algarismos.
+    const formatar = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+    const valores = [distintos('substancia_ativa'), distintos('nome_medicamento'), medicamentos.length];
+    const elementos = ['metricSubstances', 'metricMedicines', 'metricRecords'].map(id => document.getElementById(id));
+    const apresentar = fator => elementos.forEach((elemento, i) => {
+        elemento.textContent = formatar(fator === 1 ? valores[i] : Math.round(valores[i] * fator));
+    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        apresentar(1);
+        return;
+    }
+    apresentar(0);
+    let inicio;
+    let terminada = false;
+    const concluir = () => {
+        if (terminada) return;
+        terminada = true;
+        apresentar(1);
+    };
+    // Separadores ou separadores em segundo plano podem suspender os frames.
+    const limite = setTimeout(concluir, 850);
+    function animar(agora) {
+        if (terminada) return;
+        if (inicio === undefined) inicio = agora;
+        const progresso = Math.min((agora - inicio) / 700, 1);
+        apresentar(1 - Math.pow(1 - progresso, 3));
+        if (progresso < 1) requestAnimationFrame(animar);
+        else { clearTimeout(limite); concluir(); }
+    }
+    requestAnimationFrame(animar);
+}
+const conteudoInicial = document.getElementById('detalhe-medicamento').innerHTML;
+document.getElementById('homeButton').addEventListener('click', () => {
+    searchBar.value = '';
+    fecharResultadosPesquisa();
+    searchResults.replaceChildren();
+    medicamentoSelecionado = null;
+    document.querySelectorAll('.atc-node').forEach(n => n.classList.remove('open', 'show-products'));
+    document.querySelectorAll('.atc-row.active, .tree-product.active').forEach(n => n.classList.remove('active'));
+    document.getElementById('detalhe-medicamento').innerHTML = conteudoInicial;
+    document.querySelector('.metrics').hidden = false;
+    identidadeCompacta.hidden = true;
+    clearTimeout(fimNavegacaoSecao);
+    navegacaoSecao = false;
+    destinoNavegacaoSecao = null;
+    painelLeitura.scrollTop = 0;
+    painelATC.scrollTop = 0;
+    if (painelATC.hidden) definirVisibilidadeATC(true);
+    document.getElementById('homeButton').focus({preventScroll:true});
+});
+document.getElementById('searchButton').addEventListener('click', evento => {
+    evento.stopPropagation();
+    pesquisar();
+    searchBar.focus();
+});
+
+document.querySelectorAll('[data-dialog]').forEach(botao => {
+    botao.addEventListener('click', () => document.getElementById(botao.dataset.dialog).showModal());
+});
+
+// Cada entrada produz uma rotação; o clique interrompe qualquer animação anterior.
+const botaoMarca = document.getElementById('homeButton');
+const simboloMarca = botaoMarca.querySelector('.brand-turn');
+const reduzirMovimentoMarca = window.matchMedia('(prefers-reduced-motion: reduce)');
+let animacaoMarca = null;
+let cliqueMarcaAtivo = false;
+function rodarMarca(voltas, duracao, clique = false) {
+    if (animacaoMarca && animacaoMarca.playState === 'finished') {
+        animacaoMarca = null;
+        cliqueMarcaAtivo = false;
+    }
+    if (reduzirMovimentoMarca.matches || (!clique && cliqueMarcaAtivo)) return;
+    if (animacaoMarca) animacaoMarca.cancel();
+    cliqueMarcaAtivo = clique;
+    animacaoMarca = simboloMarca.animate(
+        [{transform: 'rotate3d(1, 1, 0, 0deg)'}, {transform: `rotate3d(1, 1, 0, ${360 * voltas}deg)`}],
+        {duration: duracao, easing: 'ease-in-out', iterations: 1}
+    );
+    const atual = animacaoMarca;
+    atual.onfinish = () => {
+        if (animacaoMarca === atual) { animacaoMarca = null; cliqueMarcaAtivo = false; }
+    };
+}
+botaoMarca.addEventListener('mouseenter', () => rodarMarca(1, 700));
+botaoMarca.addEventListener('click', () => rodarMarca(3, 1800, true));
+reduzirMovimentoMarca.addEventListener('change', evento => {
+    if (evento.matches && animacaoMarca) {
+        animacaoMarca.cancel();
+        animacaoMarca = null;
+        cliqueMarcaAtivo = false;
+    }
+});
+rodarMarca(2, 1400);
 
 carregarDados();
 

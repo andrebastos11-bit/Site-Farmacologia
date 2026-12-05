@@ -1,0 +1,317 @@
+:root{--primary:#123d5c;--accent:#009bc1;--bg:#edf7fc;--text:#142c49;--border:#d8eaf3}
+header{position:relative;overflow:hidden;padding:15px 26px 19px;background:linear-gradient(112deg,#0b304c,#164f72 72%,#087e9d);text-align:center;min-height:145px}
+header:after{content:"";position:absolute;right:-5%;bottom:-100px;width:42%;height:150px;border-radius:50%;background:#00bbd1;opacity:.28;pointer-events:none}
+header h1{font-size:clamp(1.35rem,2.1vw,2.15rem);margin:7px 0 2px;color:#fff;position:relative;z-index:1}
+header p{font-size:1.04rem;opacity:1;position:relative;z-index:1}
+.brand-bar{display:flex;align-items:center;gap:18px;position:relative;z-index:2;text-align:left}
+.brand-home{display:flex;align-items:center;gap:10px;padding:0;border:0;background:transparent;color:#fff;font-size:clamp(1.25rem,2vw,2rem);font-weight:800;letter-spacing:-.04em;cursor:pointer}
+.brand-home>span:last-child span{color:#05c5df}.brand-home:focus-visible,.search-submit:focus-visible{outline:3px solid #6be4f3;outline-offset:4px}
+.brand-mark{position:relative;display:block;width:39px;height:39px;border:5px solid white;border-radius:50%;transform:rotate(-45deg)}
+.brand-mark:after{content:"";position:absolute;width:7px;height:18px;border-radius:4px;background:white;left:11px;top:27px}
+.brand-mark span{position:absolute;left:6px;top:10px;width:19px;height:10px;border-radius:9px;background:linear-gradient(90deg,#00d0e6 50%,#fff 50%)}
+.brand-caption{border-left:1px solid #84aec4;padding-left:18px;color:#d9edf6;font-size:.86rem}
+.workspace{max-width:none;padding:14px 22px 18px;gap:16px;grid-template-columns: minmax(270px,25%) minmax(0,1fr)}
+.atc-panel{border-radius:16px;padding:15px 16px;box-shadow:0 6px 18px #204a6610}
+.atc-panel h2{font-size:1.22rem;color:#102b49;margin:0 32px 8px 0}.atc-help{font-size:.87rem;line-height:1.35;margin:0 0 12px;color:#344a60}.atc-toggle-hide{top:12px;right:13px;width:31px;height:31px}
+.atc-row[data-level="0"]{font-size:.91rem;padding:8px 2px;border-bottom:1px solid #e3edf3}.atc-row[data-level="0"] .atc-code{background:#e5f4fb;color:#123e60;border-radius:6px;padding:3px 8px;margin-right:8px}.atc-arrow{color:#6087a0}.atc-row:hover{background:#edf8fc}
+.consultation-column{grid-template-rows:auto auto minmax(0,1fr);gap:14px}.consultation-column:has(.metrics[hidden]){grid-template-rows:auto minmax(0,1fr)}.metrics[hidden]{display:none}
+.consultation-column>.search-area{background:#d9f3fb;padding:12px!important;border-radius:19px;gap:9px}
+.search-wrapper{position:relative}.search-box{height:56px;padding:10px 15px 10px 53px;border:2px solid #05bbd4;border-radius:14px;background:#fff;font-size:1rem;box-shadow:0 7px 14px #0595b523}.search-icon{left:16px;right:auto;top:50%;transform:translateY(-50%);width:25px;height:25px;color:#08718e}.search-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.search-submit{align-self:stretch;border:0;border-radius:12px;padding:0 22px;background:#0099b7;color:#fff;font-weight:700;font-size:1rem;cursor:pointer}.search-submit:hover{background:#007c96}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #dfedf4;border-left:5px solid #0da9ec;border-radius:14px;padding:14px 13px;min-width:0;box-shadow:0 5px 13px #204a660d}.metric-teal{border-left-color:#00a797}.metric-green{border-left-color:#18a743}.metric-purple{border-left-color:#6851c3}.metric-icon{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:11px;background:#e4f6fe;color:#0498d7;font-size:1.7rem}.metric-teal .metric-icon{background:#def7f4;color:#008d8c}.metric-green .metric-icon{background:#e4f7e9;color:#15923e}.metric-purple .metric-icon{background:#eeeaff;color:#5742a6}.metric-label{display:block;color:#34465d;font-size:.88rem}.metric strong{display:block;color:#183652;font-size:1.5rem;line-height:1.2}.metric-purple strong{font-size:1rem;margin-top:5px}
+#detalhe-medicamento:has(>.welcome-panel){padding:0;overflow:hidden;background:#eaf8fd}.welcome-panel{display:grid;grid-template-columns:1fr 1fr;min-height:100%;background:linear-gradient(105deg,#f6fbfe 5%,#e6f7fc 55%,#a7def0);text-align:left;overflow:hidden}.welcome-copy{align-self:center;z-index:1;padding:clamp(24px,3vw,48px)}.welcome-copy h2{color:#0a325f;font-size:clamp(1.7rem,2.5vw,2.75rem);letter-spacing:-.035em;line-height:1.12;margin:0 0 16px}.welcome-copy p{color:#294057;line-height:1.48;font-size:1.03rem;margin:0 0 24px}.welcome-copy ul{list-style:none;padding:0;margin:0;display:grid;gap:16px;color:#173650;font-weight:600}.welcome-copy li:before{content:"✓";display:inline-grid;place-items:center;width:25px;height:25px;border:2px solid #008cb0;border-radius:50%;color:#008cb0;margin-right:12px}.welcome-art{width:100%;height:100%;min-height:280px;align-self:center;object-fit:contain}
+@media(max-width:1100px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:9px}.metric-icon{height:38px;flex-basis:38px}.metric strong{font-size:1.2rem}}
+@media(max-width:950px){html,body{height:auto;min-height:100%;overflow:auto}body{display:block}.workspace{height:auto;display:flex;flex-direction:column;padding:12px}.atc-panel{height:auto;max-height:300px;flex:none}.consultation-column{display:flex;flex-direction:column;height:auto}.medicine-panel{height:auto;overflow:visible}.welcome-panel{min-height:380px}#detalhe-medicamento{min-height:0}.workspace.atc-collapsed{display:flex}}
+@media(max-width:600px){header{min-height:0;padding:13px 15px 18px}.brand-caption{display:none}header h1{margin-top:15px;font-size:1.35rem}header p{font-size:.85rem}.brand-home{font-size:1.4rem}.brand-mark{width:34px;height:34px}.brand-mark:after{left:9px;top:23px}.brand-mark span{left:4px;top:8px}.search-submit{padding:0 12px;font-size:.9rem}.search-box{font-size:.9rem;padding-left:42px}.search-icon{left:11px;width:21px}.metrics{gap:7px}.metric{gap:7px}.metric-icon{flex-basis:32px;height:32px;font-size:1.2rem}.metric-label{font-size:.75rem}.metric strong{font-size:1.05rem}.metric-purple strong{font-size:.8rem}.welcome-panel{display:flex;flex-direction:column}.welcome-copy{padding:25px 22px 0}.welcome-copy h2{font-size:1.8rem}.welcome-copy ul{gap:10px;font-size:.9rem}.welcome-art{height:220px;min-height:0}.atc-panel{max-height:250px}}
+
+/* A vista inicial acompanha a altura disponível; as fichas mantêm o seu scroll. */
+@media (min-width:951px){
+  header{min-height:0;padding:10px 24px 12px}
+  header h1{margin:3px 0 1px;font-size:clamp(1.3rem,2vw,2rem)}
+  header p{font-size:.98rem}
+  .workspace{padding-top:10px;padding-bottom:12px;gap:14px}
+  .consultation-column{gap:10px}
+  .consultation-column>.search-area{padding:9px!important}
+  .search-box{height:52px}
+  .metric{padding:10px 12px}
+  .atc-panel{padding-top:12px}
+  .atc-help{margin-bottom:8px}
+  .atc-row[data-level="0"]{padding:6px 2px;line-height:1.2}
+  .atc-row[data-level="0"] .atc-code{padding:2px 7px}
+  #detalhe-medicamento:has(>.welcome-panel){height:100%;min-height:0;overflow:visible}
+  .welcome-panel{height:100%;min-height:0;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center}
+  .welcome-copy{padding:clamp(20px,2.4vw,38px)}
+  .welcome-copy h2{font-size:clamp(1.6rem,2.25vw,2.45rem);margin-bottom:12px}
+  .welcome-copy p{line-height:1.4;margin-bottom:16px}
+  .welcome-copy ul{gap:10px}
+  .welcome-art{height:auto;max-height:100%;min-height:0;justify-self:center}
+}
+@media (min-width:951px) and (max-height:680px){
+  .welcome-panel{height:auto;min-height:100%}
+  #detalhe-medicamento:has(>.welcome-panel){height:auto;min-height:100%}
+  .welcome-copy{padding:18px 24px}
+  .welcome-copy h2{font-size:1.6rem}
+  .welcome-copy ul{gap:6px}
+  .welcome-art{max-height:280px}
+}
+
+/* Evita esticar o cartão inicial em monitores altos. */
+@media (min-width:951px) and (min-height:681px){
+  #detalhe-medicamento:has(>.welcome-panel){height:min(100%, 470px)}
+}
+@media (min-width:951px) and (max-width:1100px) and (max-height:850px){
+  #detalhe-medicamento:has(>.welcome-panel){height:auto;min-height:0}
+  .welcome-panel{height:auto;min-height:0}
+  .welcome-art{width:auto;max-width:100%;max-height:260px}
+}
+@media (hover:hover){
+  .brand-home{transition:filter .18s ease, transform .18s ease}
+  .brand-home:hover{filter:brightness(1.15);transform:translateY(-1px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .brand-home{transition:none}
+}
+
+/* A árvore fechada usa linhas compactas; aberta conserva o scroll independente. */
+@media (min-width:951px) and (min-height:700px){
+  .atc-panel{padding-top:10px;padding-bottom:10px}
+  .atc-panel h2{margin-bottom:5px}
+  .atc-help{margin-bottom:5px;line-height:1.25}
+  #atcTree:not(:has(.atc-node.open, .atc-node.show-products)) > .atc-node > .atc-row{min-height:0;padding:4px 2px;line-height:1.17}
+}
+@media (hover:hover){
+  .brand-home:hover .brand-mark{filter:drop-shadow(0 0 5px #63e4f48c)}
+}
+
+/* Cabeçalho e navegação */
+header{background:radial-gradient(ellipse at 75% 125%,#006d8d 0,transparent 55%),linear-gradient(110deg,#062a48,#003c5e 75%,#005374);isolation:isolate}
+header:after{display:none}
+.brand-bar{gap:16px}
+.brand-caption{white-space:nowrap}
+.header-nav{margin-left:auto;display:flex;align-items:center;gap:18px}
+.header-nav button{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:7px 3px;color:#effaff;font:inherit;font-size:.92rem;cursor:pointer}
+.header-nav button span{font-size:1.15rem;line-height:1}
+.header-nav button:hover{color:#38dfec}
+.header-nav button:focus-visible,.language-picker select:focus-visible{outline:2px solid #5ae9f1;outline-offset:3px;border-radius:4px}
+.language-picker{display:flex;align-items:center;gap:6px;border:1px solid #6f9bb2;border-radius:22px;padding:4px 10px;color:white;font-size:1.15rem}
+.language-picker select{border:0;background:#073f5e;color:#fff;font:inherit;font-size:.9rem;cursor:pointer}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+header h1,header p{position:relative;z-index:2}
+.header-accent{position:relative;z-index:2;display:block;width:70px;height:3px;border-radius:4px;background:#1edbe8;margin:9px auto 0}
+.header-wave{position:absolute;z-index:0;bottom:-1px;left:0;width:100%;height:45%;pointer-events:none}
+dialog{max-width:min(500px,calc(100vw - 32px));padding:25px 28px;border:1px solid #d5e8f1;border-radius:16px;box-shadow:0 15px 50px #082a4260;color:#173650;font:inherit;line-height:1.5}
+dialog::backdrop{background:#08243999}
+dialog h2{margin:0 40px 12px 0;color:#0a325f;font-size:1.3rem}
+dialog p{margin:0 0 12px}
+dialog p:last-child{margin-bottom:0}
+.dialog-close{float:right;border:0;background:#edf7fb;border-radius:8px;width:34px;height:34px;font-size:1.5rem;color:#164763;cursor:pointer}
+.dialog-close:focus-visible{outline:2px solid #008ca8;outline-offset:2px}
+@media(min-width:951px){header{padding-bottom:13px}.header-accent{margin-top:7px}}
+@media(max-width:700px){.brand-bar{flex-wrap:wrap;gap:8px}.header-nav{gap:9px}.header-nav button{font-size:.8rem;gap:4px}.header-nav button span{font-size:1rem}.language-picker{padding:3px 6px}.brand-caption{display:none}header h1{margin-top:12px}.header-accent{margin-top:6px}.header-wave{height:34%}}
+@media(max-width:380px){.brand-bar{justify-content:space-between}.header-nav{margin-left:0}.brand-home{font-size:1.2rem}.header-nav{gap:5px}}
+
+/* Duas zonas: navegação superior e título centrado em toda a largura. */
+header{padding:12px 24px 23px;min-height:0}
+.brand-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:nowrap}
+.header-nav{align-items:center;gap:18px;flex-shrink:0}
+.header-nav button{min-height:32px;gap:7px;line-height:1}
+.nav-symbol{display:inline-grid;place-items:center;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;font-size:.75rem!important;font-weight:600;line-height:1}
+.language-picker{min-height:32px;gap:7px}
+.nav-globe{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.35;flex-shrink:0}
+header h1{width:100%;margin:10px 0 5px;text-align:center;font-size:clamp(1.35rem,2vw,2rem);font-weight:700;line-height:1.14}
+header p{width:100%;margin:0;text-align:center;font-size:1rem;line-height:1.3}
+.header-wave{height:20px;opacity:.72}
+header{box-shadow:0 2px 8px #0a405319}
+@media(min-width:1600px) and (min-height:900px){header{padding-top:15px;padding-bottom:29px}header h1{margin-top:16px;margin-bottom:7px}.header-wave{height:24px}}
+@media(max-width:700px){
+  header{padding:12px 14px 22px}
+  .brand-bar{flex-wrap:nowrap;gap:8px}
+  .header-nav{gap:8px}
+  .header-nav button{font-size:.8rem;gap:4px}
+  .language-picker{padding:3px 6px;gap:4px}
+  header h1{font-size:1.3rem;margin:14px 0 6px}
+  header p{font-size:.85rem}
+  .header-wave{height:16px}
+}
+@media(max-width:380px){
+  .brand-home{font-size:1.12rem;gap:7px}
+  .brand-mark{width:30px;height:30px;border-width:4px}
+  .brand-mark:after{left:9px;top:21px}
+  .brand-mark span{left:4px;top:7px;width:16px;height:9px}
+  .header-nav{gap:4px;margin-left:auto}
+  .header-nav button{font-size:.75rem}
+}
+
+/* Ondas mais amplas, com a mesma altura total do cabeçalho. */
+header{box-shadow:0 3px 12px rgba(10,64,83,.12)}
+header h1,header p{transform:translateY(-6px)}
+.header-wave{height:27px;opacity:.82}
+@media(min-width:1600px) and (min-height:900px){.header-wave{height:32px}}
+@media(max-width:700px){.header-wave{height:22px}}
+
+/* A ondulação desenha-se em camadas, atrás do conteúdo e dentro do banner. */
+.header-wave{height:70px;opacity:.95}
+@media(min-width:1600px) and (min-height:900px){.header-wave{height:85px}}
+@media(max-width:700px){.header-wave{height:58px}}
+.brand-mark{transform-origin:center}
+.brand-home{transition:none}
+.brand-home:hover{filter:none;transform:none}
+.language-picker{border:0;border-radius:0;background:transparent;padding:4px 3px}
+.language-picker select{background:transparent;color:inherit}
+.language-picker select option{background:#073f5e;color:#fff}
+.language-picker:hover{color:#38dfec}
+
+/* A lupa tem duas faces iguais, sem espelhamento durante a rotação vertical. */
+.brand-home{perspective:500px;letter-spacing:-.025em}
+.brand-turn{position:relative;display:block;flex:0 0 39px;width:39px;height:39px;transform-origin:center;transform-style:preserve-3d;transition:filter 250ms ease}
+.brand-side{position:absolute;inset:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d}
+.brand-front{transform:rotateY(0deg)}
+.brand-back{transform:rotateY(180deg)}
+.brand-home>span:last-child{transition:text-shadow 250ms ease}
+.brand-home>span:last-child span{transition:color 250ms ease,text-shadow 250ms ease}
+@media(hover:hover){
+  .brand-home:hover .brand-turn{filter:drop-shadow(0 0 5px rgba(67,222,245,.65))}
+  .brand-home:hover .brand-mark{filter:none}
+  .brand-home:hover>span:last-child{text-shadow:0 0 9px rgba(131,225,249,.4)}
+  .brand-home:hover>span:last-child span{color:#2bddf0;text-shadow:0 0 9px rgba(32,218,239,.5)}
+}
+@media(max-width:600px){.brand-turn{width:34px;height:34px;flex-basis:34px}}
+@media(max-width:380px){.brand-turn{width:30px;height:30px;flex-basis:30px}}
+@media(prefers-reduced-motion:reduce){.brand-turn,.brand-home>span:last-child,.brand-home>span:last-child span{transition:none}}
+
+/* A face é achatada antes de aplicar backface-visibility ao SVG completo. */
+.brand-side{transform-style:flat}
+.brand-mark{border:0;transform:none;overflow:visible}
+.brand-mark:after{content:none}
+
+/* A ponta do cabo está em (41,07; 41,07) no viewBox 39 × 39. */
+.brand-turn{transform-origin:105.3% 105.3%;transition:none}
+.brand-side{transition:filter 250ms ease}
+.brand-back{transform-origin:105.3% 105.3%;transform:rotate3d(1,1,0,180deg)}
+@media(hover:hover){
+  .brand-home:hover .brand-turn{filter:none}
+  .brand-home:hover .brand-side{filter:drop-shadow(0 0 5px rgba(67,222,245,.65))}
+}
+@media(prefers-reduced-motion:reduce){.brand-side{transition:none}}
+
+/* A árvore recolhida mantém linhas compactas; os ramos abertos voltam a ter scroll. */
+@media (min-width:951px){
+  .atc-panel{padding-top:10px;padding-bottom:10px}
+  .atc-panel h2{margin-bottom:4px}
+  .atc-help{margin-bottom:4px;line-height:1.25}
+  #atcTree:not(:has(.atc-node.open, .atc-node.show-products)){flex:0 0 auto}
+  #atcTree:not(:has(.atc-node.open, .atc-node.show-products)) > .atc-node{flex:0 0 auto}
+  #atcTree > .atc-node > .atc-row{min-height:0;margin:0;padding:4px 2px;line-height:1.2}
+  #atcTree > .atc-node > .atc-row .atc-code{padding:2px 7px}
+}
+@media (min-width:951px) and (max-height:800px){
+  #atcTree > .atc-node > .atc-row{padding-top:3px;padding-bottom:3px}
+}
+
+/* Cabeçalho compacto em computador, sem alterar a linha de navegação. */
+@media (min-width:951px){
+  header{padding:5px 24px 12px}
+  header h1{transform:none;margin:0 0 2px;font-size:clamp(1.25rem,1.65vw,1.55rem);line-height:1.12}
+  header p{transform:none;margin:0;font-size:.85rem;line-height:1.25}
+  .header-wave{height:48px}
+  .atc-panel h2{margin-bottom:7px}
+}
+
+/* Reservar espaço para a barra apenas quando existir conteúdo excedente. */
+.atc-panel{overflow-y:auto;scrollbar-gutter:auto}
+@media (min-width:951px){.atc-panel{padding-bottom:8px}}
+
+/* Mais largura para os nomes dos grupos, sem reduzir a letra. */
+@media (min-width:1200px){
+  .workspace{grid-template-columns:minmax(0,28.5%) minmax(0,1fr);column-gap:12px}
+  .workspace.atc-collapsed{grid-template-columns:minmax(0,1fr)}
+  .atc-panel{padding-left:10px;padding-right:12px}
+  #atcTree > .atc-node > .atc-row{grid-template-columns:10px 29px minmax(0,1fr);column-gap:4px;padding-left:0;padding-right:0}
+  #atcTree > .atc-node > .atc-row .atc-arrow{width:10px}
+  #atcTree > .atc-node > .atc-row .atc-code{margin-right:0;text-align:center}
+}
+
+/* Distribuir o espaço disponível apenas enquanto a árvore está recolhida. */
+@media (min-width:951px){
+  header{padding-bottom:28px}
+  .header-wave{height:60px}
+  #atcTree:not(:has(.atc-node.open, .atc-node.show-products)){flex:1 0 auto}
+  #atcTree:not(:has(.atc-node.open, .atc-node.show-products)) > .atc-node{flex:1 0 auto}
+}
+
+/* INÍCIO experiência visual ATC — remover apenas este bloco para reverter. */
+.atc-panel{background:#fff;border-color:#dbe5ed;box-shadow:0 4px 16px rgba(21,51,78,.07)}
+.atc-panel h2{font-family:Georgia,"Times New Roman",serif;color:#112e4b}
+.atc-row .atc-name{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+.atc-row .atc-arrow{color:#6487a2}
+.atc-row[data-level="0"]{border-bottom:1px solid #dfe8ee}
+.atc-row[data-level="0"] .atc-code{display:inline-flex;align-items:center;justify-content:center;min-width:26px;min-height:25px;border-radius:4px;background:#123754;color:#fff;font-family:Arial,sans-serif;font-weight:700;line-height:1}
+.atc-row:hover{background:#f0f7fb}
+.atc-row.active{background:#e8f4fa}
+/* FIM experiência visual ATC */
+
+/* Ajustar a leitura do cabeçalho sem aumentar a altura útil do banner. */
+@media (min-width:951px){
+  header{padding-bottom:24px}
+  header h1{font-size:clamp(1.375rem,1.815vw,1.705rem);margin-bottom:2px}
+  header p{font-size:.94rem}
+  .atc-panel h2{margin-bottom:6px}
+  #atcTree > .atc-node > .atc-row{padding-top:2.5px;padding-bottom:2.5px}
+  #atcTree > .atc-node > .atc-row .atc-name{line-height:1.16}
+}
+@media (max-width:700px){
+  header{padding-bottom:18px}
+  header h1{font-size:1.38rem}
+  header p{font-size:.9rem}
+}
+
+/* Experiência tipográfica: Segoe UI em todo o conteúdo; marca preservada. */
+body{font-family:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+button,input,select,textarea{font-family:inherit}
+.atc-panel h2,.atc-row .atc-name,.atc-row[data-level="0"] .atc-code{font-family:inherit}
+.atc-panel h2{font-weight:700}
+.brand-home{font-family:Arial,sans-serif}
+
+/* Ajuste de alinhamento do cabeçalho e dos grupos ATC. */
+@media (min-width:951px){
+  header{padding-top:5px;padding-bottom:4px}
+  header h1{margin-top:-3px;margin-bottom:3px}
+  .header-wave{height:36px}
+}
+@media (min-width:1200px){
+  .brand-bar{transform:translateY(22px)}
+  header h1,header p{transform:translateY(-17px)}
+}
+/* Experiência de identidade: a lupa vetorial e a sua animação mantêm-se intactas. */
+.brand-turn::before{content:"";position:absolute;z-index:-1;left:-11px;top:7px;width:19px;height:20px;pointer-events:none;background:linear-gradient(90deg,transparent,#00d4e5) 0 1px/100% 2px no-repeat,linear-gradient(90deg,transparent,#00cde1) 3px 8px/80% 2px no-repeat,linear-gradient(90deg,transparent,#00b7d2) 1px 15px/90% 2px no-repeat;opacity:.8}
+.brand-home>span:last-child{position:relative;font-style:italic;font-weight:900;letter-spacing:-.035em;white-space:nowrap}
+.brand-home>span:last-child::after{content:"";position:absolute;right:2px;bottom:-4px;width:35px;height:7px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 35 7'%3E%3Cpath d='M0 4h13l2-3 3 6 3-4h14' fill='none' stroke='%2300d3e6' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.65}
+@media(max-width:600px){.brand-home{font-size:clamp(.9rem,4vw,1.15rem);gap:7px}.header-nav{gap:4px}.header-nav button{gap:3px}.language-picker{gap:3px}}
+.brand-home .brand-wordmark{display:block;width:210px;line-height:0;transition:filter 250ms ease}
+.brand-wordmark svg{display:block;width:100%;height:auto;overflow:hidden}
+.brand-turn::before{left:-15px;width:25px;opacity:1}
+@media(hover:hover){.brand-home:hover .brand-wordmark{filter:drop-shadow(0 0 5px rgba(32,218,239,.65))}}
+@media(max-width:600px){.brand-home .brand-wordmark{width:clamp(110px,29vw,145px)}}
+@media(prefers-reduced-motion:reduce){.brand-home .brand-wordmark{transition:none}}
+.header-nav{align-items:center}
+@media(min-width:951px){.header-nav{position:relative;right:-10px}}
+.header-nav button,.language-picker{display:inline-flex;align-items:center;min-height:32px}
+#atcTree > .atc-node > .atc-row{align-items:center}
+#atcTree > .atc-node > .atc-row .atc-arrow{align-self:center;justify-self:center;margin-top:0}
+#atcTree > .atc-node > .atc-row .atc-code{align-self:center;justify-self:start}
+#atcTree > .atc-node > .atc-row .atc-name{align-self:center}
+.atc-row:hover{background:#edf7fc}
+.atc-row.active{background:#e8f4fa;color:#10557a;box-shadow:none}
+.atc-row.active .atc-arrow,.atc-node.open > .atc-row .atc-arrow{color:#08769a}
+#atcTree > .atc-node > .atc-row.active .atc-code{color:#fff}
+.atc-children::before{width:1px;border-radius:0;background:#dbe9f0}
+.product-children{border-left-width:1px;border-left-color:#dbe9f0}
+.atc-row:focus-visible{outline:2px solid #087ea5;outline-offset:-2px}
+
+/* A regra mais específica aplica-se apenas aos grupos recolhidos. */
+@media (min-width:951px){
+  #atcTree:not(:has(.atc-node.open, .atc-node.show-products)) > .atc-node > .atc-row{
+    padding-top:2.5px;
+    padding-bottom:2.5px;
+  }
+}
