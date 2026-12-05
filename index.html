@@ -1948,7 +1948,7 @@ header p { font-size: .82rem; }
 .rcm-original-all pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.6; margin: 0 0 14px; }
 
 </style>
-<link rel="stylesheet" href="medrelance-design.css?v=logo-20261205b">
+<link rel="stylesheet" href="medrelance-design.css?v=ecg-relance-completo-20261205">
 
 </head>
 
@@ -2013,7 +2013,7 @@ header p { font-size: .82rem; }
                     class="search-box"
                     type="text"
                     autocomplete="off"
-                    placeholder="Pesquisar por medicamento, substância ativa, ATC ou número de registo..."
+                    placeholder="Pesquisar por medicamento, substância ativa, ATC ou número de registo"
                 >
 
                 <span class="search-icon">
@@ -2079,14 +2079,7 @@ let medicamentoSelecionado = null;
 const ICONES = {
 
     posologia: `
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-            <rect x="8" y="14" width="20" height="26" rx="4"/>
-            <path d="M13 14V9h10v5"/>
-            <path d="M13 27h10"/>
-            <path d="M18 22v10"/>
-            <circle cx="34" cy="18" r="9"/>
-            <path d="M34 13v5l4 2"/>
-        </svg>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="22" y="5" width="19" height="38" rx="9.5"/><path d="M22 24a9.5 9.5 0 0 0 19 0"/><rect x="5" y="19" width="19" height="24" rx="9.5"/><path d="M10 28h9M14.5 23.5v9"/></svg>
     `,
 
     gravidez: `
@@ -2266,6 +2259,7 @@ function adicionarSeletorApresentacoes(med) {
             botao.type = "button";
             botao.className = "presentation-option" + (item._id === med._id ? " active" : "");
             botao.textContent = nomeApresentacao(item, forma.meds);
+            botao.setAttribute("aria-pressed", String(item._id === med._id));
             botao.addEventListener("click", () => selecionarMedicamento(item));
             opcoes.appendChild(botao);
         });
@@ -2286,7 +2280,8 @@ async function carregarDados() {
 
         const resposta =
             await fetch(
-                "medicamentos.json"
+                "medicamentos.json",
+                {cache: "no-cache"}
             );
 
 
@@ -3382,14 +3377,7 @@ function criarAtalhosClinicos(
 
     /* IDADE MÍNIMA */
 
-    if (
-        med.idade_minima &&
-        /^\d+$/.test(
-            String(
-                med.idade_minima
-            )
-        )
-    ) {
+    {
 
         html += `
 
@@ -3400,11 +3388,9 @@ function criarAtalhosClinicos(
                 title="Ir para Posologia e modo de administração"
             >
 
-                <div class="age-icon">
+                <div class="age-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="32" rx="4"/><path d="M6 17h36M15 5v8M33 5v8"/></svg><span>
 
-                    ${esc(
-                        med.idade_minima
-                    )}+
+                    ${/^\d+$/.test(String(med.idade_minima || "")) ? esc(med.idade_minima) + "+" : "N/D"}</span>
 
                 </div>
 
@@ -3465,7 +3451,7 @@ function criarAtalhosClinicos(
             </span>
 
             <span class="clinical-label">
-                Fertilidade, Gravidez<br>e Aleitamento
+                Fertilidade,<br>Gravidez<br><span class="clinical-nowrap">e Aleitamento</span>
             </span>
 
             <span class="clinical-info">
@@ -3913,15 +3899,11 @@ function aplicarModeloRCM(med) {
         }
         alvo.replaceWith(bloco);
     }
-    // Uma única entrada discreta para o texto integral de todos os campos.
-    const arquivo = document.createElement("details"); arquivo.className = "rcm-original-all";
-    const acesso = document.createElement("summary"); acesso.textContent = "Consultar texto original do RCM"; arquivo.appendChild(acesso);
-    detalhe.querySelectorAll(".rcm-source").forEach(fonte => {
-        const campo = document.createElement("section");
-        const titulo = document.createElement("h4"); titulo.textContent = fonte.closest(".campo-sub").querySelector(":scope > strong").textContent.trim();
-        campo.append(titulo, fonte.querySelector("pre")); arquivo.appendChild(campo); fonte.remove();
-    });
-    detalhe.querySelector(".sections").appendChild(arquivo);
+    detalhe.querySelectorAll(".rcm-source").forEach(fonte => fonte.remove());
+    const barra = document.createElement("div");
+    barra.className = "rcm-external";
+    barra.innerHTML = '<strong>Consultar RCM integral</strong><span>Consulta externa oficial indisponível para esta apresentação</span><button type="button" disabled>Abrir RCM</button>';
+    detalhe.querySelector(".sections").appendChild(barra);
 }
 
 function criarListaExcipientes(
@@ -4120,19 +4102,18 @@ function criarIndicadorDispensa(med) {
     };
     const categoria = categorias[codigo];
     if (!categoria) return '';
-    // Ícones personalizados: Rx, cruz de farmácia e carrinho com cápsula.
-    const icone = codigo === 'MSRM'
-        ? '<text x="3" y="24" font-size="23" font-weight="800" font-family="Arial, sans-serif">R</text><text x="18" y="30" font-size="18" font-weight="800" font-family="Arial, sans-serif">x</text>'
-        : codigo === 'MNSRM-EF'
-            ? '<path d="M12 3h8v9h9v8h-9v9h-8v-9H3v-8h9z"/>'
-            : '<path d="M2.5 5.5h3.8l3.1 17h17.1l2.7-11.5H9"/><circle cx="12.5" cy="28" r="1.3"/><circle cx="24.2" cy="28" r="1.3"/><rect x="13" y="9.5" width="13" height="8" rx="4" transform="rotate(-40 19.5 13.5)"/><path d="M17 10.5l5 6"/>';
-    return `<div class="dispensa-indicador dispensa-${codigo.toLowerCase().replace(/[^a-z0-9]+/g, '-')}" aria-label="${esc(categoria.join(' '))}" title="Classificação de dispensa">
-        <span class="dispensa-icone" aria-hidden="true"><svg viewBox="0 0 32 32">${icone}</svg></span>
-        <span class="dispensa-separador" aria-hidden="true"></span>
-        <span class="dispensa-texto">${esc(categoria[0])}${categoria[1] ? `<small>${esc(categoria[1])}</small>` : ''}</span>
-    </div>`;
+    const significado = categoria.filter(Boolean).join(" · ");
+    return `<span class="dispensa-etiqueta" tabindex="0" aria-label="${esc(codigo + ': ' + significado)}" title="${esc(significado)}">${esc(codigo)}<span class="dispensa-tooltip" role="tooltip">${esc(significado)}</span></span>`;
 }
 
+
+function criarLogoLaboratorio(med) {
+    const nome = String(med.logo_laboratorio || "").trim();
+    const valido = /^[^/\\]+\.webp$/i.test(nome) && nome !== "." && nome !== "..";
+    const neutro = `<span class="laboratorio-neutro" role="img" aria-label="Logótipo do laboratório indisponível" title="Logótipo do laboratório indisponível"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 3h8M14 3v10L6 26a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 26 26l-8-13V3M10 22h12"/></svg><span>Laboratório</span></span>`;
+    if (!valido) return neutro;
+    return `<span class="laboratorio-logo"><img src="Imagens/Laboratorios/${esc(encodeURIComponent(nome))}" alt="Logótipo do laboratório" onerror="this.parentElement.hidden=true;this.parentElement.nextElementSibling.hidden=false"></span><span class="laboratorio-fallback" hidden>${neutro}</span>`;
+}
 function mostrarDetalhes(
     med
 ) {
@@ -4240,21 +4221,7 @@ function mostrarDetalhes(
                     >
 
                 </div>
-
-
-                <div class="registo-abaixo">
-
-                    <strong>
-                        N.º de registo
-                    </strong>
-
-                    <br>
-
-                    ${esc(
-                        registo
-                    )}
-
-                </div>
+                <div class="registo-abaixo">N.º de registo: ${esc(registo)}</div>
 
 
             </div>
@@ -4262,6 +4229,7 @@ function mostrarDetalhes(
 
 
             <div class="produto-info-principal">
+                ${criarLogoLaboratorio(med)}
 
 
                 <div class="medicamento-topo">
@@ -4299,10 +4267,7 @@ function mostrarDetalhes(
                 >
 
                     <span>
-                        ${esc(
-                            formaDose ||
-                            "N/D"
-                        )}
+                        ${esc(formaDose || "N/D")}
                     </span>
 
                     <span class="med-link-seta">›</span>
@@ -4311,16 +4276,8 @@ function mostrarDetalhes(
 
 
                 ${indicacaoRapida}
-
-
-                ${criarAtalhosClinicos(
-                    med
-                )}
-
-
             </div>
-
-
+            ${criarAtalhosClinicos(med)}
         </div>
 
 

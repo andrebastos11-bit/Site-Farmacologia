@@ -52,6 +52,7 @@ MAPEAMENTO = {
     "composicao": "composicao",
     "descricao_forma_farmaceutica": "descricao_forma_farmaceutica",
     "classificacao_dispensa": "classificacao_dispensa",
+    "Logótipo": "logo_laboratorio",
 }
 
 
@@ -88,12 +89,7 @@ def limpar(valor):
     if isinstance(valor, float) and valor.is_integer():
         return str(int(valor))
 
-    valor = str(valor).replace("\xa0", " ").strip()
-
-    if valor.endswith(".0") and valor[:-2].isdigit():
-        valor = valor[:-2]
-
-    return valor
+    return str(valor)
 
 
 # =========================================================
@@ -102,7 +98,7 @@ def limpar(valor):
 
 def analisar_nivel(texto):
 
-    texto = limpar(texto)
+    texto = limpar(texto).replace("\xa0", " ").strip()
 
     if not texto:
         return None
@@ -134,7 +130,8 @@ def converter():
         df = pd.read_excel(
             EXCEL,
             header=0,
-            dtype=object
+            dtype=object,
+            keep_default_na=False
         )
 
     except FileNotFoundError:
@@ -192,7 +189,8 @@ def converter():
         "idade_minima",
         "composicao",
         "descricao_forma_farmaceutica",
-        "classificacao_dispensa"
+        "classificacao_dispensa",
+        "Logótipo"
     ]
 
 
@@ -216,6 +214,11 @@ def converter():
 
     for indice, linha in df.iterrows():
 
+        # Ignorar apenas linhas inteiramente vazias; linhas incompletas são
+        # conservadas e produzem os avisos habituais.
+        if all(not limpar(valor).strip() for valor in linha):
+            continue
+
         registo = {}
 
 
@@ -225,6 +228,12 @@ def converter():
             registo[campo_json] = limpar(
                 linha.get(coluna_excel, "")
             )
+
+        # Espaços exteriores não fazem parte do código e impedem a comparação ATC.
+        registo["atc"] = registo["atc"].strip()
+        if registo["atc"].upper() == "N/A":
+            registo["atc"] = ""
+        registo["numero_registo"] = registo["numero_registo"].rstrip("\t")
 
 
         # =================================================
@@ -324,15 +333,13 @@ def converter():
                 )
 
 
-        classificacao = registo.get("classificacao_dispensa", "").upper()
+        classificacao = registo.get("classificacao_dispensa", "").strip().upper()
         if classificacao and classificacao not in {"MSRM", "MNSRM", "MNSRM-EF"}:
             avisos.append(
                 f"Linha {indice + 2} ({registo.get('nome_medicamento', '')}): "
                 f"classificacao_dispensa '{classificacao}' inválida; "
                 "usar MSRM, MNSRM ou MNSRM-EF."
             )
-        registo["classificacao_dispensa"] = classificacao
-
         registos.append(registo)
 
 

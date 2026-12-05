@@ -285,7 +285,7 @@ button,input,select,textarea{font-family:inherit}
 /* Experiência de identidade: a lupa vetorial e a sua animação mantêm-se intactas. */
 .brand-turn::before{content:"";position:absolute;z-index:-1;left:-11px;top:7px;width:19px;height:20px;pointer-events:none;background:linear-gradient(90deg,transparent,#00d4e5) 0 1px/100% 2px no-repeat,linear-gradient(90deg,transparent,#00cde1) 3px 8px/80% 2px no-repeat,linear-gradient(90deg,transparent,#00b7d2) 1px 15px/90% 2px no-repeat;opacity:.8}
 .brand-home>span:last-child{position:relative;font-style:italic;font-weight:900;letter-spacing:-.035em;white-space:nowrap}
-.brand-home>span:last-child::after{content:"";position:absolute;right:2px;bottom:-4px;width:35px;height:7px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 35 7'%3E%3Cpath d='M0 4h13l2-3 3 6 3-4h14' fill='none' stroke='%2300d3e6' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.65}
+.brand-home>span:last-child::after{content:"";position:absolute;right:2px;bottom:-4px;width:min(150px,71.43%);height:7px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 7'%3E%3Cpath d='M0 4h128l2-3 3 6 3-4h14' fill='none' stroke='%2300d3e6' stroke-width='1.15' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;opacity:1}
 @media(max-width:600px){.brand-home{font-size:clamp(.9rem,4vw,1.15rem);gap:7px}.header-nav{gap:4px}.header-nav button{gap:3px}.language-picker{gap:3px}}
 .brand-home .brand-wordmark{display:block;width:210px;line-height:0;transition:filter 250ms ease}
 .brand-wordmark svg{display:block;width:100%;height:auto;overflow:hidden}
@@ -315,3 +315,233 @@ button,input,select,textarea{font-family:inherit}
     padding-bottom:2.5px;
   }
 }
+
+/* Proposta visual para a ficha do medicamento */
+#detalhe-medicamento:not(:has(> .empty-state)){color:#263e53}
+.trading-card-header{grid-template-columns:124px minmax(0,1fr);gap:20px;padding:18px;border:1px solid #d5e5ee;border-radius:14px;background:linear-gradient(120deg,#f3faff 0%,#fff 75%)}
+.coluna-foto-registo{gap:9px}
+.produto-foto{width:124px;height:132px;border-color:#dbe9ef;border-radius:10px;box-shadow:0 3px 12px #163c5610}
+.registo-abaixo{margin:0;color:#3e5a70;font-size:.75rem;overflow-wrap:anywhere}
+.registo-abaixo strong,.medicine-metadata strong{display:block;color:#6b8191;font-size:.66rem;text-transform:uppercase;letter-spacing:.07em}
+.produto-info-principal h1{margin:0;font-size:clamp(1.35rem,2vw,1.8rem);line-height:1.15;color:#113755}
+.medicamento-topo{margin-bottom:7px;align-items:flex-start}
+.med-substancia{font-size:1rem;font-weight:700;color:#176482}
+.med-forma-dose{font-size:.88rem;color:#486477}
+.indicacao-rapida{display:flex;width:100%;margin-top:9px;padding:9px 11px;border-left:3px solid #24a6c4;border-radius:4px 8px 8px 4px;background:#eaf6fa;color:#34566c;line-height:1.4}
+.indicacao-seta{margin-left:auto}
+.medicine-metadata{margin-top:9px;color:#234c65;font-size:.82rem;font-weight:700}
+.clinical-shortcuts{grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:7px;margin-top:12px}
+.clinical-button{display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:8px;min-height:58px;padding:8px 9px;border:1px solid #d5e6ed;border-radius:9px;background:#fff;color:#24516a;text-align:left;box-shadow:none}
+.clinical-icon,.age-icon{grid-row:1 / 3;width:30px;height:30px;margin:0}
+.clinical-icon svg{width:27px;height:27px}
+.clinical-label{font-size:.73rem;line-height:1.2}
+.clinical-info{margin-top:2px;color:#477b90;font-size:.68rem}
+.clinical-button:hover{border-color:#68b5cb;background:#f3fbfd;transform:translateY(-1px)}
+.presentation-picker{margin:12px 0;padding:13px 15px;border-color:#dce9ef;border-radius:12px;background:#f8fbfd}
+.presentation-picker-title{margin-bottom:9px;color:#153d59;font-size:.95rem}
+.presentation-form{margin:10px 0 5px;color:#617d8e;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase}
+.presentation-option{min-height:32px;padding:5px 11px;border-color:#cddfe8;border-radius:7px;color:#315d73;font-weight:600}
+.presentation-option:hover{border-color:#1884a5;background:#edf8fb}
+.presentation-option.active,.presentation-option.active:hover{border-color:#126c8d;background:#126c8d;color:#fff;box-shadow:0 2px 5px #126c8d30}
+.sections{margin-top:12px}
+.nivel-secao{margin-bottom:8px;border-color:#dbe7ed;border-radius:10px;box-shadow:0 2px 7px #173a5008}
+.nivel-secao > summary{padding:12px 14px;grid-template-columns:34px minmax(0,1fr) 28px;gap:11px;background:#fff}
+.nivel-secao > summary:hover,.nivel-secao[open] > summary{background:#f2f9fc}
+.nivel-secao[open] > summary{border-bottom:1px solid #dceaf0}
+.section-icon{width:34px;height:34px;border-radius:9px;background:#e4f4f9;color:#137a9a}
+.section-title{color:#173f5a;font-size:.95rem}
+.section-subtitle{color:#647e8e;font-size:.73rem;line-height:1.35}
+.section-chevron{width:28px;height:28px;background:#eaf4f8;color:#23647c}
+.rcm-original-all{margin-top:16px;padding:0;border:1px solid #d5e7ee;border-radius:9px;background:#f6fafc;color:#365a6e}
+.rcm-original-all > summary{padding:11px 14px;color:#126c8d;font-size:.82rem;font-weight:700}
+.rcm-original-all[open]{padding-bottom:12px}
+.rcm-original-all h4,.rcm-original-all pre{margin-left:14px;margin-right:14px}
+.clinical-button:focus-visible,.presentation-option:focus-visible,.nivel-secao > summary:focus-visible,.rcm-original-all > summary:focus-visible{outline:2px solid #087ea5;outline-offset:2px}
+@media(max-width:650px){.trading-card-header{grid-template-columns:1fr;gap:12px;padding:14px}.coluna-foto-registo{flex-direction:row;align-items:center}.produto-foto{width:80px;height:84px}.clinical-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.nivel-secao > summary{padding:10px}.section-subtitle{font-size:.7rem}}
+
+/* Ficha compacta: o conteúdo continua acessível através do scroll do painel. */
+.consultation-column{gap:6px}
+.consultation-column>.search-area{padding:5px!important;border-radius:12px;gap:6px}
+.search-box{height:40px;padding-top:5px;padding-bottom:5px;border-radius:9px}
+.search-icon{width:21px;height:21px}
+.search-submit{height:40px;padding:0 16px;border-radius:8px;font-size:.9rem}
+#detalhe-medicamento:not(:has(> .empty-state)){padding:10px}
+.trading-card-header{grid-template-columns:90px minmax(0,1fr);gap:12px;padding:10px}
+.produto-foto{width:86px;height:82px}
+.coluna-foto-registo{gap:3px}
+.registo-abaixo{font-size:.7rem;line-height:1.2}
+.registo-abaixo strong{font-size:.62rem}
+.produto-info-principal h1{font-size:1.35rem}
+.medicamento-topo{margin-bottom:2px}
+.med-substancia{font-size:.88rem}
+.med-forma-dose{font-size:.82rem}
+.indicacao-rapida{margin-top:4px;padding:5px 8px;font-size:.79rem;line-height:1.25}
+.clinical-shortcuts{gap:5px;margin-top:6px}
+.clinical-button{min-height:44px;padding:5px 7px;grid-template-columns:25px minmax(0,1fr);column-gap:6px}
+.clinical-icon,.age-icon{width:25px;height:25px}
+.clinical-icon svg{width:23px;height:23px}
+.clinical-label{font-size:.7rem}
+.clinical-info{font-size:.65rem;margin-top:1px}
+.presentation-picker{display:grid;grid-template-columns:minmax(100px,145px) minmax(0,1fr);align-items:center;gap:3px 8px;margin:7px 0;padding:8px 10px}
+.presentation-picker-title{grid-column:1 / -1;margin:0 0 2px;font-size:.85rem}
+.presentation-form{margin:0;font-size:.68rem}
+.presentation-options{gap:4px}
+.presentation-option{min-height:27px;padding:3px 9px;font-size:.76rem}
+.sections{margin-top:7px}
+.nivel-secao{margin-bottom:5px}
+.nivel-secao > summary{padding:7px 10px;grid-template-columns:28px minmax(0,1fr) 24px;gap:8px}
+.section-icon{width:28px;height:28px}
+.section-title{font-size:.87rem}
+.section-subtitle{font-size:.7rem;line-height:1.2}
+.section-chevron{width:24px;height:24px}
+.rcm-original-all{margin-top:6px}
+.rcm-original-all > summary{padding:7px 10px;font-size:.78rem}
+@media(max-width:650px){.trading-card-header{grid-template-columns:1fr}.produto-foto{width:70px;height:70px}.presentation-picker{grid-template-columns:1fr;gap:4px}.presentation-picker-title{grid-column:auto}.presentation-form{margin-top:4px}.clinical-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:951px){
+  #detalhe-medicamento:not(:has(> .empty-state)){padding:8px}
+  .trading-card-header{padding:8px}
+  .presentation-picker{margin:5px 0;padding:6px 9px;gap:2px 8px}
+  .presentation-option{min-height:25px;padding:2px 8px}
+  .nivel-secao > summary{padding:6px 10px}
+}
+
+/* Ficha inspirada na referência e navegação integralmente interativa. */
+.brand-bar{z-index:5;pointer-events:none}
+.brand-home,.header-nav{pointer-events:auto}
+.brand-home{position:relative;z-index:1;min-height:40px}
+.header-nav{position:relative;z-index:1;gap:8px;align-self:flex-start;margin-top:-4px}
+.header-nav button{min-height:40px;padding:0 6px;border-radius:6px}
+.header-nav button:hover,.language-picker:hover{background:#ffffff16}
+.language-picker{position:relative;min-height:40px;padding:0 8px;cursor:pointer}
+.language-picker select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.language-picker::after{content:'PT ⌞';font-size:.9rem;pointer-events:none}
+.language-picker:focus-within{outline:2px solid #5ae9f1;outline-offset:2px}
+.header-wave,header::after,.header-accent{pointer-events:none}
+@media(min-width:951px){.header-nav{right:-14px}}
+.trading-card-header{background:#fff;border:0;padding:8px;grid-template-columns:112px minmax(0,1fr);gap:14px}
+.produto-foto{width:108px;height:110px;border:0;background:#f8fbfd;box-shadow:none}
+.medicamento-topo{justify-content:flex-start;align-items:center;gap:10px;flex-wrap:wrap}
+.produto-info-principal h1{font-size:1.5rem;color:#102b55}
+.med-substancia{font-size:.95rem;color:#507092}
+.med-forma-dose{margin-top:5px;padding:4px 8px;border-radius:7px;background:#edf3f8;color:#173b5b}
+.dispensa-etiqueta{position:relative;display:inline-flex;align-items:center;border-radius:20px;padding:5px 10px;background:#d6f5eb;color:#08694e;font-size:.73rem;font-weight:800;cursor:help}
+.dispensa-etiqueta:focus-visible{outline:2px solid #087ea5;outline-offset:2px}
+.dispensa-tooltip{display:none;position:absolute;z-index:10;top:calc(100% + 5px);left:0;width:max-content;max-width:230px;padding:7px 9px;border-radius:7px;background:#143b55;color:#fff;font-size:.75rem;font-weight:400;white-space:normal;box-shadow:0 3px 12px #163c5633}
+.dispensa-etiqueta:hover .dispensa-tooltip,.dispensa-etiqueta:focus .dispensa-tooltip{display:block}
+.indicacao-rapida{background:#e2f7fa;border:0;border-radius:8px;color:#193e5b}
+.clinical-shortcuts{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:8px}
+.clinical-button{position:relative;min-height:55px;grid-template-columns:26px minmax(0,1fr) 12px;padding:7px 8px;box-shadow:none}
+.clinical-button::after{content:'›';grid-column:3;grid-row:1 / 3;font-size:1.35rem;line-height:1;color:#154767}
+.clinical-button .clinical-label{grid-column:2;font-size:.72rem;color:#173b5b}
+.clinical-info{display:none}
+.shortcut-age,.shortcut-conducao{background:#e2f3fb;color:#087da0}
+.shortcut-posologia{background:#def7ee;color:#008769}
+.shortcut-gravidez{background:#eee9fb;color:#7851bf}
+.shortcut-precaucoes{background:#fff4df;color:#d28a00}
+.clinical-button:hover{filter:brightness(.98);border-color:#9fcbd9}
+.nivel-secao > summary{background:#fff}
+.section-subtitle{display:none}
+.rcm-external{display:flex;align-items:center;gap:12px;margin-top:6px;padding:8px 10px;border-radius:9px;background:#e4f5fa;color:#173c58;font-size:.8rem}
+.rcm-external strong{white-space:nowrap;font-size:.87rem}
+.rcm-external span{flex:1;color:#527184}
+.rcm-external button{padding:7px 12px;border:0;border-radius:7px;background:#d7e5eb;color:#627986;font:inherit;font-weight:700;cursor:not-allowed}
+@media(max-width:950px){.header-nav{margin-top:0}.clinical-shortcuts{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}}
+@media(max-width:650px){.trading-card-header{grid-template-columns:1fr}.produto-foto{width:80px;height:80px}.clinical-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.rcm-external{flex-wrap:wrap}.rcm-external span{flex-basis:100%}.header-nav{gap:0}.header-nav button{padding:0 3px}.language-picker{padding:0 4px}.brand-home .brand-wordmark{width:clamp(100px,28vw,145px)}}
+@media(min-width:951px){.header-nav{transform:translateY(-13px)}}
+.age-icon{font-size:.6rem;line-height:1;letter-spacing:-.03em}
+
+/* Refinamento da ficha: imagem, atalhos e descrição das secções. */
+.trading-card-header{grid-template-columns:145px minmax(0,1fr);gap:5px 14px;padding:8px}
+.produto-foto{width:145px;height:118px;background:#f4f8fa;border-radius:10px}
+.produto-info-principal{position:relative;min-width:0;padding-right:58px}
+.laboratorio-neutro{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:center;border:1px solid #dceaf1;border-radius:10px;background:#f4f9fc;color:#6b97ab}
+.laboratorio-neutro svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.trading-card-header .clinical-shortcuts{grid-column:1 / -1;margin-top:3px}
+.clinical-button{min-height:48px}
+.section-subtitle{display:block;color:#637c8e;font-size:.7rem;line-height:1.2}
+.nivel-secao > summary{padding:5px 10px}
+.rcm-external{padding:6px 10px}
+@media(max-width:650px){.trading-card-header{grid-template-columns:82px minmax(0,1fr);gap:8px}.produto-foto{width:82px;height:90px}.produto-info-principal{padding-right:0}.laboratorio-neutro{position:static;float:right;width:34px;height:34px;margin:0 0 5px 5px}.laboratorio-neutro svg{width:20px;height:20px}.trading-card-header .clinical-shortcuts{grid-column:1 / -1}}
+
+/* Refinamentos proporcionais da ficha de medicamento. */
+@media (min-width:951px){
+  .trading-card-header{grid-template-columns:170px minmax(0,1fr);gap:8px 18px}
+  .produto-foto{width:170px;height:170px}
+  .produto-info-principal{padding-right:105px}
+}
+.produto-foto img{width:100%;height:100%;object-fit:contain;padding:0}
+.produto-info-principal h1{font-size:1.65rem;line-height:1.15}
+.med-substancia{font-size:1rem;font-weight:700;color:#416888}
+.med-forma-dose{font-size:.84rem;margin-top:7px}
+.laboratorio-neutro{width:90px;height:62px;gap:3px;align-content:center;color:#346f8c;background:#eef7fb;border-color:#c7e0eb;font-size:.68rem;font-weight:700}
+.laboratorio-neutro svg{width:26px;height:26px}
+.clinical-button{min-height:56px;grid-template-columns:30px minmax(0,1fr) 12px;gap:7px;align-items:center}
+.clinical-button .clinical-label{font-size:.8rem;line-height:1.2}
+.clinical-icon,.age-icon{width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.clinical-icon svg{width:27px;height:27px}
+.age-icon{font-size:.7rem}
+@media(max-width:650px){.laboratorio-neutro{width:70px;height:50px;float:right;margin-left:6px;font-size:.58rem}.laboratorio-neutro svg{width:20px;height:20px}.produto-info-principal h1{font-size:1.35rem}.clinical-button .clinical-label{font-size:.75rem}}
+@media (min-width:951px){
+  #detalhe-medicamento:has(.presentation-picker) .trading-card-header{grid-template-columns:130px minmax(0,1fr)}
+  #detalhe-medicamento:has(.presentation-picker) .produto-foto{width:130px;height:130px}
+}
+
+/* Atalhos clínicos: cores apenas para distinção visual, sem significado de risco. */
+.clinical-shortcuts{gap:8px}
+.clinical-button{min-height:68px;grid-template-columns:38px minmax(0,1fr) 12px;gap:8px;padding:8px 10px;border-radius:13px;border:1px solid transparent;box-shadow:0 3px 8px rgba(31,71,91,.08);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.clinical-button .clinical-label{font-size:.8rem;line-height:1.15;color:#153653}
+.clinical-icon,.age-icon{width:38px;height:38px}
+.clinical-icon svg{width:36px;height:36px;stroke-width:1.8}
+.age-icon{font-size:.79rem;border-width:2px}
+.clinical-button::after{font-size:1.45rem;color:#173c58}
+.shortcut-age{background:linear-gradient(125deg,#e8f7fd,#d6effa);border-color:#d0e9f4;color:#087da0}
+.shortcut-posologia{background:linear-gradient(125deg,#e5fbf2,#d3f4e8);border-color:#ceebdf;color:#008769}
+.shortcut-gravidez{background:linear-gradient(125deg,#f3efff,#e8e1fb);border-color:#e4dcf5;color:#7955c2}
+.shortcut-conducao{background:linear-gradient(125deg,#e7f8fd,#d5eff8);border-color:#d0e9f3;color:#0783a2}
+.shortcut-precaucoes{background:linear-gradient(125deg,#fff9e9,#fff1d2);border-color:#f5eaca;color:#d28a00}
+.clinical-button:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 6px 13px rgba(31,71,91,.13)}
+.registo-abaixo{margin:4px 0 0;text-align:center;color:#476378;font-size:.7rem;line-height:1.25;overflow-wrap:anywhere}
+@media (min-width:951px){#detalhe-medicamento:has(.presentation-picker) .trading-card-header{grid-template-columns:110px minmax(0,1fr)}#detalhe-medicamento:has(.presentation-picker) .produto-foto{width:110px;height:110px}}
+@media(max-width:650px){.clinical-button{min-height:64px;grid-template-columns:34px minmax(0,1fr) 11px;padding:7px;gap:5px}.clinical-icon,.age-icon{width:34px;height:34px}.clinical-icon svg{width:32px;height:32px}.clinical-button .clinical-label{font-size:.74rem}.registo-abaixo{font-size:.65rem}}
+@media(prefers-reduced-motion:reduce){.clinical-button{transition:none}.clinical-button:hover{transform:none}}
+@media (min-width:951px){#detalhe-medicamento:has(.presentation-picker) .trading-card-header{grid-template-columns:94px minmax(0,1fr)}#detalhe-medicamento:has(.presentation-picker) .produto-foto{width:94px;height:94px}}
+@media(max-width:650px){.coluna-foto-registo{flex-direction:column;align-items:center;gap:3px}.registo-abaixo{text-align:center}}
+
+/* Atalhos inspirados na referência: cores apenas para distinção visual. */
+.clinical-button{position:relative;isolation:isolate;overflow:hidden;grid-template-columns:46px minmax(0,1fr) 12px;gap:8px;min-height:70px;padding:8px;border:1px solid rgba(255,255,255,.9);border-radius:13px;box-shadow:0 1px 3px #315a6b22,0 6px 13px #29567217;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.clinical-button::before{content:"";position:absolute;z-index:-1;right:-12%;bottom:-85%;width:82%;height:130%;border-radius:50%;background:rgba(255,255,255,.2);pointer-events:none}
+.clinical-button .clinical-label{font-size:.8rem;font-weight:750;line-height:1.13;color:#092f53}
+.clinical-icon,.age-icon{position:relative;width:46px;height:46px;margin:0;border:0;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(41,104,126,.08)}
+.clinical-icon svg,.age-icon svg{width:37px;height:37px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.age-icon span{position:absolute;left:0;right:0;top:51%;transform:translateY(-28%);text-align:center;font-size:.57rem;line-height:1;font-weight:800;letter-spacing:-.03em}
+.shortcut-age{background:linear-gradient(135deg,#edf9ff,#d6effb);color:#006fac}
+.shortcut-age .age-icon{background:linear-gradient(#f2fbff,#bbe7fb)}
+.shortcut-posologia{background:linear-gradient(135deg,#eafbf6,#d6f5eb);color:#0ca587}
+.shortcut-posologia .clinical-icon{background:linear-gradient(#f0fcf8,#bdf2df)}
+.shortcut-gravidez{background:linear-gradient(135deg,#f6f1ff,#e9e1fa);color:#8050c8}
+.shortcut-gravidez .clinical-icon{background:linear-gradient(#f8f4ff,#ded1f7)}
+.shortcut-conducao{background:linear-gradient(135deg,#ecfaff,#d7eff9);color:#0095a9}
+.shortcut-conducao .clinical-icon{background:linear-gradient(#f3fcff,#c6f0f8)}
+.shortcut-precaucoes{background:linear-gradient(135deg,#fffbf2,#fff2dc);color:#e49600}
+.shortcut-precaucoes .clinical-icon{background:linear-gradient(#fffcf6,#fff0d6)}
+.clinical-button:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 2px 4px #315a6b25,0 9px 16px #29567224}
+@media(max-width:650px){.clinical-button{grid-template-columns:40px minmax(0,1fr) 10px;gap:6px;min-height:64px}.clinical-icon,.age-icon{width:40px;height:40px}.clinical-icon svg,.age-icon svg{width:33px;height:33px}.clinical-button .clinical-label{font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){.clinical-button{transition:none}.clinical-button:hover{transform:none}}
+.clinical-button{grid-template-rows:minmax(0,1fr)}
+.clinical-icon,.age-icon,.clinical-button::after{grid-row:1}
+.clinical-button{row-gap:0}
+@media(min-width:951px){.clinical-button{padding-top:6px;padding-bottom:6px}}
+.clinical-nowrap{white-space:nowrap}
+@media(min-width:951px){.clinical-button{grid-template-columns:42px minmax(0,1fr) 10px;column-gap:5px;padding-left:7px;padding-right:7px}.clinical-icon,.age-icon{width:42px;height:42px}.clinical-icon svg,.age-icon svg{width:35px;height:35px}}
+
+/* Fundo neutro e dimensões consistentes para as imagens das fichas. */
+.produto-foto{background:#fff}
+.presentation-picker .presentation-form{text-transform:lowercase;letter-spacing:normal}
+@media(min-width:951px){#detalhe-medicamento:has(.presentation-picker) .trading-card-header{grid-template-columns:170px minmax(0,1fr)}#detalhe-medicamento:has(.presentation-picker) .produto-foto{width:170px;height:170px}}
+
+/* Logótipos das fichas e capitalização apenas visual das formas. */
+.presentation-picker .presentation-form::first-letter{text-transform:uppercase}
+.laboratorio-logo{position:absolute;right:0;top:0;width:90px;height:62px;display:flex;align-items:center;justify-content:center}
+.laboratorio-logo[hidden],.laboratorio-fallback[hidden]{display:none}
+.laboratorio-logo img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:650px){.laboratorio-logo{position:static;float:right;width:70px;height:50px;margin:0 0 5px 6px}}
