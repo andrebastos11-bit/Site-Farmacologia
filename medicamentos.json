@@ -17251,7 +17251,8 @@
         "codigo": "A02AB01",
         "nome": "Hidróxido de alumínio"
       }
-    ]
+    ],
+    "apresentacoes_embalagem": "9909127 - 20 unidades; 9909135 - 60 unidades"
   },
   {
     "id_medrelance": "MED-000301",
@@ -17309,7 +17310,8 @@
         "codigo": "A01AD02",
         "nome": "Benzidamina"
       }
-    ]
+    ],
+    "apresentacoes_embalagem": "8232827 - 240 mL; 5481361 - 500 mL"
   },
   {
     "id_medrelance": "MED-000302",
@@ -36474,7 +36476,8 @@
         "codigo": "A02AD01",
         "nome": "Associações de sais comuns"
       }
-    ]
+    ],
+    "apresentacoes_embalagem": "8259606 - 24 unidades; 8259614 - 48 unidades; 8259622 - 96 unidades"
   },
   {
     "id_medrelance": "MED-000633",
@@ -41725,7 +41728,7 @@
     "idade_minima": "Não Disponível",
     "composicao": "Não Disponível",
     "descricao_forma_farmaceutica": "Não Disponível",
-    "classificacao_dispensa": "MSRM",
+    "classificacao_dispensa": "MNSRM",
     "titular_aim": "Bene Farmacêutica, Lda.",
     "logo_laboratorio": "Bene.webp",
     "atc_niveis": [
@@ -41749,7 +41752,8 @@
         "codigo": "N02BE01",
         "nome": "Paracetamol"
       }
-    ]
+    ],
+    "apresentacoes_embalagem": "8626507 - 85 mL; 5689823 - 150 mL"
   },
   {
     "id_medrelance": "MED-000725",
@@ -127510,7 +127514,8 @@
         "codigo": "A01AB12",
         "nome": "Hexetidina"
       }
-    ]
+    ],
+    "apresentacoes_embalagem": "9084202 - 200 mL; 9084210 - 400 mL"
   },
   {
     "id_medrelance": "MED-002208",
@@ -127568,7 +127573,8 @@
         "codigo": "A02AB01",
         "nome": "Hidróxido de alumínio"
       }
-    ]
+    ],
+    "apresentacoes_embalagem": "8491423 - 20 unidades; 8491431 - 60 unidades"
   },
   {
     "id_medrelance": "MED-002209",
@@ -127626,7 +127632,8 @@
         "codigo": "A02AB04",
         "nome": "Carbonato de di-hidróxido de alumínio e sódio"
       }
-    ]
+    ],
+    "apresentacoes_embalagem": "8089920 - 20 unidades; 8089938 - 60 unidades"
   },
   {
     "id_medrelance": "MED-002210",
@@ -150781,7 +150788,8 @@
         "codigo": "A01AD11",
         "nome": "Diversos"
       }
-    ]
+    ],
+    "apresentacoes_embalagem": "5697321 - 100 mL; 4881389 - 200 mL"
   },
   {
     "id_medrelance": "MED-002610",
@@ -249196,7 +249204,8 @@
         "codigo": "A01AD11",
         "nome": "Diversos"
       }
-    ]
+    ],
+    "apresentacoes_embalagem": "5407382 - 20 unidades; 5603949 - 30 unidades"
   },
   {
     "id_medrelance": "MED-004313",
@@ -252023,7 +252032,8 @@
         "codigo": "A02AD02",
         "nome": "Magaldrato"
       }
-    ]
+    ],
+    "apresentacoes_embalagem": "8635300 - 20 unidades; 8194852 - 50 unidades"
   },
   {
     "id_medrelance": "MED-004362",

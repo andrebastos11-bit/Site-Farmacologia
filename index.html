@@ -2239,34 +2239,62 @@ function escolherApresentacao(med) {
 }
 function adicionarSeletorApresentacoes(med) {
     const relacionados = medicamentos.filter(m => chaveGrupo(m) === chaveGrupo(med));
-    if (relacionados.length < 2) return;
+    const embalagens = String(med.apresentacoes_embalagem || '').trim();
+    const temEmbalagens = embalagens && !/^(não disponível|nao disponivel|n\/a|n\/d)$/i.test(embalagens);
+    if (relacionados.length < 2 && !temEmbalagens) return;
     const detalhe = document.getElementById("detalhe-medicamento");
     const painel = document.createElement("div");
     painel.className = "presentation-picker";
-    const titulo = document.createElement("div");
-    titulo.className = "presentation-picker-title";
-    titulo.textContent = "Outras apresentações de " + med.nome_medicamento;
-    painel.appendChild(titulo);
-    formasDoGrupo({meds: relacionados}).forEach(forma => {
-        const rotulo = document.createElement("div");
-        rotulo.className = "presentation-form";
-        rotulo.textContent = forma.nome;
-        painel.appendChild(rotulo);
-        const opcoes = document.createElement("div");
-        opcoes.className = "presentation-options";
-        forma.meds.forEach(item => {
-            const botao = document.createElement("button");
-            botao.type = "button";
-            botao.className = "presentation-option" + (item._id === med._id ? " active" : "");
-            botao.textContent = nomeApresentacao(item, forma.meds);
-            botao.setAttribute("aria-pressed", String(item._id === med._id));
-            botao.addEventListener("click", () => selecionarMedicamento(item));
-            opcoes.appendChild(botao);
-        });
-        painel.appendChild(opcoes);
-    });
-    const header = detalhe.querySelector(".trading-card-header");
-    if (header) header.insertAdjacentElement("afterend", painel);
+    if (relacionados.length > 1) {
+        const formas = formasDoGrupo({meds: relacionados});
+        const formasBox = document.createElement('div');
+        formasBox.className = 'presentation-forms';
+        formasBox.setAttribute('role', 'group');
+        formasBox.setAttribute('aria-label', 'Formas farmacêuticas');
+        const doses = document.createElement('div');
+        doses.className = 'presentation-options';
+        doses.setAttribute('role', 'group');
+        doses.setAttribute('aria-label', 'Dosagens disponíveis');
+        function mostrarForma(forma) {
+            formasBox.querySelectorAll('button').forEach(b => {
+                const ativa = b.dataset.forma === forma.nome;
+                b.classList.toggle('active', ativa);
+                b.setAttribute('aria-pressed', String(ativa));
+            });
+            doses.replaceChildren();
+            forma.meds.forEach(item => {
+                const botao = document.createElement('button');
+                botao.type = 'button';
+                botao.className = 'presentation-option' + (item._id === med._id ? ' active' : '');
+                botao.textContent = nomeApresentacao(item, forma.meds);
+                botao.setAttribute('aria-pressed', String(item._id === med._id));
+                botao.addEventListener('click', () => selecionarMedicamento(item));
+                doses.appendChild(botao);
+            });
+        }
+        if (formas.length > 1) {
+            formas.forEach(forma => {
+                const botao = document.createElement('button');
+                botao.type = 'button';
+                botao.className = 'presentation-form-button';
+                botao.dataset.forma = forma.nome;
+                botao.textContent = forma.nome;
+                botao.addEventListener('click', () => mostrarForma(forma));
+                formasBox.appendChild(botao);
+            });
+            painel.appendChild(formasBox);
+        }
+        painel.appendChild(doses);
+        mostrarForma(formas.find(forma => forma.meds.some(item => item._id === med._id)) || formas[0]);
+    }
+    if (temEmbalagens) {
+        const linha = document.createElement('div');
+        linha.className = 'presentation-packages';
+        linha.textContent = 'Embalagens: ' + embalagens;
+        painel.appendChild(linha);
+    }
+    const ancora = detalhe.querySelector('.med-forma-dose');
+    if (ancora) ancora.insertAdjacentElement('afterend', painel);
     else detalhe.prepend(painel);
 }
 
@@ -4200,14 +4228,24 @@ function criarVideo(
 function criarIndicadorDispensa(med) {
     const codigo = String(med.classificacao_dispensa || '').trim().toUpperCase();
     const categorias = {
-        'MSRM': ['Medicamento sujeito a receita médica', ''],
-        'MNSRM-EF': ['Medicamento não sujeito a receita médica', 'Exclusivo de farmácia'],
-        'MNSRM': ['Medicamento não sujeito a receita médica', '']
+        'MSRM': ['Medicamento Sujeito a Receita Médica', '<span aria-hidden="true">Rx</span>'],
+        'MNSRM-EF': ['Medicamento Não Sujeito a Receita Médica de Dispensa Exclusiva em Farmácia', '<span aria-hidden="true">✚</span>'],
+        'MNSRM': ['Medicamento Não Sujeito a Receita Médica', '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h3l2 11h11l3-8H6"/><circle cx="9" cy="19" r="1"/><circle cx="18" cy="19" r="1"/></svg>']
     };
     const categoria = categorias[codigo];
     if (!categoria) return '';
-    const significado = categoria.filter(Boolean).join(" · ");
-    return `<span class="dispensa-etiqueta" tabindex="0" aria-label="${esc(codigo + ': ' + significado)}" title="${esc(significado)}">${esc(codigo)}<span class="dispensa-tooltip" role="tooltip">${esc(significado)}</span></span>`;
+    const significado = categoria[0];
+    return `<span class="dispensa-etiqueta" tabindex="0" aria-label="${esc(codigo + ': ' + significado)}">${categoria[1]}<span class="dispensa-tooltip" role="tooltip">${esc(significado)}</span></span>`;
+}
+
+function criarTabelaATC(med) {
+    const niveis = med.atc_niveis || [];
+    if (!niveis.some(Boolean)) return '';
+    const linhas = Array.from({length: 5}, (_, indice) => {
+        const nivel = niveis[indice] || {};
+        return `<tr><th scope="row">${indice + 1}º nível</th><td>${esc(nivel.codigo || '')}</td><td>${esc(nivel.nome || '')}</td></tr>`;
+    }).join('');
+    return `<table class="ficha-atc"><caption>Classificação ATC</caption><thead><tr><th scope="col">Nível</th><th scope="col">Código</th><th scope="col">Descrição</th></tr></thead><tbody>${linhas}</tbody></table>`;
 }
 
 
@@ -4250,12 +4288,6 @@ function mostrarDetalhes(
         :
 
         "Imagens/Generic.webp";
-
-
-    const registo =
-        med.numero_registo
-        ||
-        "N/D";
 
 
     const indicacaoRapida =
@@ -4329,8 +4361,6 @@ function mostrarDetalhes(
                     >
 
                 </div>
-                <div class="registo-abaixo">N.º de registo: ${esc(registo)}</div>
-
 
             </div>
 
@@ -4643,6 +4673,8 @@ function mostrarDetalhes(
                         <strong>
                             Propriedades farmacodinâmicas
                         </strong>
+
+                        ${criarTabelaATC(med)}
 
                         <div class="campo-texto">
 

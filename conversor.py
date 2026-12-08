@@ -55,6 +55,7 @@ MAPEAMENTO = {
     "composicao": "composicao",
     "descricao_forma_farmaceutica": "descricao_forma_farmaceutica",
     "classificacao_dispensa": "classificacao_dispensa",
+    "apresentacoes_embalagem": "apresentacoes_embalagem",
     "Titular da AIM": "titular_aim",
     "Logótipo": "logo_laboratorio",
 }

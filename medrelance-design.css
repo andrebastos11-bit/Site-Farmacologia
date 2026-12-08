@@ -550,6 +550,19 @@ button,input,select,textarea{font-family:inherit}
 @media(max-width:650px){.laboratorio-logo{position:static;float:right;width:70px;height:50px;margin:0 0 5px 6px}}
 @media(max-width:650px){.laboratorio-logo.tem-titular{position:relative}}
 
+/* Navegação compacta das apresentações dentro da ficha. */
+.presentation-picker{display:block;margin:7px 0;padding:0;border:0;background:transparent}
+.presentation-forms,.presentation-options{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.presentation-form-button,.presentation-option{min-height:28px;padding:4px 9px;border:1px solid #cddfe8;border-radius:7px;background:var(--card);color:var(--text);font:inherit;font-size:.76rem;cursor:pointer}
+.presentation-form-button.active,.presentation-option.active{border-color:#126c8d;background:#126c8d;color:#fff}
+.presentation-form-button:hover,.presentation-option:hover{border-color:#1884a5}
+.presentation-form-button:focus-visible,.presentation-option:focus-visible{outline:2px solid #087ea5;outline-offset:2px}
+.presentation-packages{margin-top:5px;color:var(--muted);font-size:.72rem;line-height:1.35;overflow-wrap:anywhere}
+.dispensa-etiqueta{gap:4px;justify-content:center;min-width:30px;min-height:28px;padding:4px 7px}
+.ficha-atc{width:100%;margin:9px 0;border-collapse:collapse;font-size:.8rem;text-align:left}
+.ficha-atc caption{text-align:left;font-weight:700;margin-bottom:5px}
+.ficha-atc th,.ficha-atc td{padding:5px 7px;border:1px solid var(--border);vertical-align:top}
+
 /* Página inicial: controlo ATC sempre acessível e cartão ajustado ao conteúdo. */
 #showATC{width:auto;height:40px;flex:0 0 auto;gap:8px;padding:0 13px;border-color:#a9d8e6;border-radius:8px;color:#123d5c;background:#fff;font-size:.86rem;font-weight:700;white-space:nowrap}
 #showATC svg{width:19px;height:19px;flex:none}
@@ -629,4 +642,35 @@ header p{font-size:1.08rem}
   .search-wrapper{position:relative;grid-row:1;grid-column:1}
   #showATC{grid-row:2;grid-column:1;justify-self:start;min-height:44px}
   .search-results{top:calc(100% + 7px);left:0;right:0}
+}
+
+/* Ficha ampla quando a árvore ATC está fechada; o conteúdo continua a poder rolar. */
+@media (min-width: 951px) {
+  .workspace.atc-collapsed #detalhe-medicamento:has(> .trading-card-header) {
+    box-sizing: border-box;
+    padding: clamp(16px, 1.5vw, 26px);
+  }
+  .workspace.atc-collapsed #detalhe-medicamento:has(> .trading-card-header) .trading-card-header {
+    grid-template-columns: clamp(150px, 14vw, 210px) minmax(0, 1fr);
+    gap: clamp(10px, 1.4vh, 18px) clamp(18px, 2vw, 30px);
+    padding: clamp(10px, 1.1vw, 18px);
+  }
+  .workspace.atc-collapsed #detalhe-medicamento:has(> .trading-card-header) .produto-foto {
+    width: clamp(150px, 14vw, 210px);
+    height: clamp(150px, 20vh, 210px);
+  }
+  .workspace.atc-collapsed .produto-info-principal h1 { font-size: clamp(1.7rem, 2vw, 2.15rem); }
+  .workspace.atc-collapsed .med-substancia { font-size: clamp(1.02rem, 1.1vw, 1.15rem); }
+  .workspace.atc-collapsed .med-forma-dose { font-size: .92rem; }
+  .workspace.atc-collapsed .presentation-picker { margin: 10px 0; }
+  .workspace.atc-collapsed .presentation-forms,
+  .workspace.atc-collapsed .presentation-options { gap: 7px; margin: 6px 0; }
+  .workspace.atc-collapsed .presentation-form-button,
+  .workspace.atc-collapsed .presentation-option { min-height: 34px; padding: 6px 12px; font-size: .82rem; }
+  .workspace.atc-collapsed .clinical-shortcuts { gap: clamp(8px, .8vw, 14px); }
+  .workspace.atc-collapsed .clinical-button { min-height: clamp(76px, 8vh, 90px); }
+  .workspace.atc-collapsed .sections { margin-top: clamp(12px, 1.8vh, 20px); }
+  .workspace.atc-collapsed .nivel-secao { margin-bottom: clamp(8px, 1.2vh, 14px); }
+  .workspace.atc-collapsed .nivel-secao > summary { min-height: clamp(58px, 7.5vh, 82px); padding: 10px 14px; }
+  .workspace.atc-collapsed .section-subtitle { font-size: .78rem; }
 }
