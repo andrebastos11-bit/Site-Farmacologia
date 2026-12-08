@@ -41694,66 +41694,8 @@
     ]
   },
   {
-    "id_medrelance": "MED-000723",
-    "numero_registo": "9999999",
-    "nome_medicamento": "Paracetamol ben-u-ron",
-    "substancia_ativa": "Paracetamol",
-    "forma_farmaceutica": "Xarope",
-    "dosagem": "40 mg/ml",
-    "indicacao_terapeutica": "Não Disponível",
-    "posologia": "Não Disponível",
-    "contra_indicacoes": "Não Disponível",
-    "advertencias": "Não Disponível",
-    "interacoes": "Não Disponível",
-    "gravidez_aleitamento": "Não Disponível",
-    "conducao_maquinas": "Não Disponível",
-    "efeitos_indesejaveis": "Não Disponível",
-    "sobredosagem": "Não Disponível",
-    "grupo_farmacoterapeutico": "Não Disponível",
-    "atc": "N02BE01",
-    "propriedades_farmacodinamicas": "Não Disponível",
-    "alvo_terapeutico": "Não Disponível",
-    "propriedades_farmacocineticas": "Não Disponível",
-    "excipientes": "Não Disponível",
-    "incompatibilidades": "Não Disponível",
-    "conservacao": "Não Disponível",
-    "instrucoes_utilizacao": "Não Disponível",
-    "foto": "Imagens/MSRM.png",
-    "video_farmacodinamica": "https://www.youtube.com/watch?v=9O4_awEHh1g",
-    "video_farmacocinetica": "https://www.youtube.com/watch?v=9O4_awEHh1g",
-    "indicacao_resumida": "Não Disponível",
-    "idade_minima": "Não Disponível",
-    "composicao": "Não Disponível",
-    "descricao_forma_farmaceutica": "Não Disponível",
-    "classificacao_dispensa": "MSRM",
-    "titular_aim": "Bene Farmacêutica, Lda.",
-    "logo_laboratorio": "Bene.webp",
-    "atc_niveis": [
-      {
-        "codigo": "N",
-        "nome": "Sistema nervoso"
-      },
-      {
-        "codigo": "N02",
-        "nome": "Analgésicos"
-      },
-      {
-        "codigo": "N02B",
-        "nome": "Outros analgésicos e antipiréticos"
-      },
-      {
-        "codigo": "N02BE",
-        "nome": "Anilidas"
-      },
-      {
-        "codigo": "N02BE01",
-        "nome": "Paracetamol"
-      }
-    ]
-  },
-  {
     "id_medrelance": "MED-000724",
-    "numero_registo": "9999999",
+    "numero_registo": "8626507, 5689823",
     "nome_medicamento": "Ben-U-Ron",
     "substancia_ativa": "Paracetamol",
     "forma_farmaceutica": "Xarope",
@@ -41776,7 +41718,7 @@
     "incompatibilidades": "Não Disponível",
     "conservacao": "Não Disponível",
     "instrucoes_utilizacao": "Não Disponível",
-    "foto": "Imagens/MSRM.png",
+    "foto": "Imagens/8626507, 5689823.webp",
     "video_farmacodinamica": "https://www.youtube.com/watch?v=9O4_awEHh1g",
     "video_farmacocinetica": "https://www.youtube.com/watch?v=9O4_awEHh1g",
     "indicacao_resumida": "Não Disponível",

@@ -4213,10 +4213,14 @@ function criarIndicadorDispensa(med) {
 
 function criarLogoLaboratorio(med) {
     const nome = String(med.logo_laboratorio || "").trim();
+    const titular = String(med.titular_aim || "").trim();
+    const temTitular = titular && !/^(não disponível|nao disponivel|n\/a|n\/d|não aplicável|nao aplicavel)$/i.test(titular);
     const valido = /^[^/\\]+\.webp$/i.test(nome) && nome !== "." && nome !== "..";
     const neutro = `<span class="laboratorio-neutro" role="img" aria-label="Logótipo do laboratório indisponível" title="Logótipo do laboratório indisponível"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 3h8M14 3v10L6 26a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 26 26l-8-13V3M10 22h12"/></svg><span>Laboratório</span></span>`;
     if (!valido) return neutro;
-    return `<span class="laboratorio-logo"><img src="Imagens/Laboratorios/${esc(encodeURIComponent(nome))}" alt="Logótipo do laboratório" onerror="this.parentElement.hidden=true;this.parentElement.nextElementSibling.hidden=false"></span><span class="laboratorio-fallback" hidden>${neutro}</span>`;
+    const acessibilidade = temTitular ? ` tabindex="0" role="img" aria-label="${esc('Titular da AIM: ' + titular)}"` : '';
+    const etiqueta = temTitular ? `<span class="laboratorio-tooltip" aria-hidden="true">${esc('Titular da AIM: ' + titular)}</span>` : '';
+    return `<span class="laboratorio-logo${temTitular ? ' tem-titular' : ''}"${acessibilidade}><img src="Imagens/Laboratorios/${esc(encodeURIComponent(nome))}" alt="${temTitular ? '' : 'Logótipo do laboratório'}" onerror="this.parentElement.hidden=true;this.parentElement.nextElementSibling.hidden=false">${etiqueta}</span><span class="laboratorio-fallback" hidden>${neutro}</span>`;
 }
 function mostrarDetalhes(
     med

@@ -544,7 +544,11 @@ button,input,select,textarea{font-family:inherit}
 .laboratorio-logo{position:absolute;right:0;top:0;width:90px;height:62px;display:flex;align-items:center;justify-content:center}
 .laboratorio-logo[hidden],.laboratorio-fallback[hidden]{display:none}
 .laboratorio-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.laboratorio-tooltip{position:absolute;z-index:20;right:0;top:calc(100% + 5px);width:max-content;max-width:min(260px,70vw);padding:6px 9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);box-shadow:0 4px 14px #0002;font-size:.75rem;line-height:1.35;white-space:normal;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease}
+.laboratorio-logo.tem-titular:hover .laboratorio-tooltip,.laboratorio-logo.tem-titular:focus-visible .laboratorio-tooltip{opacity:1;visibility:visible}
+.laboratorio-logo.tem-titular:focus-visible{outline:2px solid #078ba3;outline-offset:3px;border-radius:4px}
 @media(max-width:650px){.laboratorio-logo{position:static;float:right;width:70px;height:50px;margin:0 0 5px 6px}}
+@media(max-width:650px){.laboratorio-logo.tem-titular{position:relative}}
 
 /* Página inicial: controlo ATC sempre acessível e cartão ajustado ao conteúdo. */
 #showATC{width:auto;height:40px;flex:0 0 auto;gap:8px;padding:0 13px;border-color:#a9d8e6;border-radius:8px;color:#123d5c;background:#fff;font-size:.86rem;font-weight:700;white-space:nowrap}
