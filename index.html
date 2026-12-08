@@ -2239,63 +2239,66 @@ function escolherApresentacao(med) {
 }
 function adicionarSeletorApresentacoes(med) {
     const relacionados = medicamentos.filter(m => chaveGrupo(m) === chaveGrupo(med));
-    const embalagens = String(med.apresentacoes_embalagem || '').trim();
-    const temEmbalagens = embalagens && !/^(não disponível|nao disponivel|n\/a|n\/d)$/i.test(embalagens);
-    if (relacionados.length < 2 && !temEmbalagens) return;
     const detalhe = document.getElementById("detalhe-medicamento");
-    const painel = document.createElement("div");
-    painel.className = "presentation-picker";
-    if (relacionados.length > 1) {
-        const formas = formasDoGrupo({meds: relacionados});
-        const formasBox = document.createElement('div');
-        formasBox.className = 'presentation-forms';
-        formasBox.setAttribute('role', 'group');
-        formasBox.setAttribute('aria-label', 'Formas farmacêuticas');
-        const doses = document.createElement('div');
-        doses.className = 'presentation-options';
-        doses.setAttribute('role', 'group');
-        doses.setAttribute('aria-label', 'Dosagens disponíveis');
-        function mostrarForma(forma) {
-            formasBox.querySelectorAll('button').forEach(b => {
-                const ativa = b.dataset.forma === forma.nome;
-                b.classList.toggle('active', ativa);
-                b.setAttribute('aria-pressed', String(ativa));
-            });
-            doses.replaceChildren();
-            forma.meds.forEach(item => {
-                const botao = document.createElement('button');
-                botao.type = 'button';
-                botao.className = 'presentation-option' + (item._id === med._id ? ' active' : '');
-                botao.textContent = nomeApresentacao(item, forma.meds);
-                botao.setAttribute('aria-pressed', String(item._id === med._id));
-                botao.addEventListener('click', () => selecionarMedicamento(item));
-                doses.appendChild(botao);
-            });
-        }
-        if (formas.length > 1) {
-            formas.forEach(forma => {
-                const botao = document.createElement('button');
-                botao.type = 'button';
-                botao.className = 'presentation-form-button';
-                botao.dataset.forma = forma.nome;
-                botao.textContent = forma.nome;
-                botao.addEventListener('click', () => mostrarForma(forma));
-                formasBox.appendChild(botao);
-            });
-            painel.appendChild(formasBox);
-        }
-        painel.appendChild(doses);
-        mostrarForma(formas.find(forma => forma.meds.some(item => item._id === med._id)) || formas[0]);
-    }
-    if (temEmbalagens) {
+    const embalagens = String(med.apresentacoes_embalagem || '').trim();
+    if (embalagens && !/^(não disponível|nao disponivel|n\/a|n\/d)$/i.test(embalagens)) {
         const linha = document.createElement('div');
         linha.className = 'presentation-packages';
-        linha.textContent = 'Embalagens: ' + embalagens;
-        painel.appendChild(linha);
+        const tituloEmbalagens = document.createElement('span');
+        tituloEmbalagens.className = 'presentation-packages-label';
+        tituloEmbalagens.textContent = 'Embalagens';
+        const lista = document.createElement('span');
+        lista.className = 'presentation-packages-list';
+        embalagens.split(';').map(item => item.trim()).filter(Boolean).forEach(item => {
+            const embalagem = document.createElement('span');
+            embalagem.className = 'presentation-package';
+            embalagem.textContent = item.replace(/^(\d{7})\s*-\s*(.+)$/, '$1 · $2');
+            lista.appendChild(embalagem);
+        });
+        linha.append(tituloEmbalagens, lista);
+        detalhe.querySelector('.med-forma-dose')?.insertAdjacentElement('afterend', linha);
     }
-    const ancora = detalhe.querySelector('.med-forma-dose');
-    if (ancora) ancora.insertAdjacentElement('afterend', painel);
-    else detalhe.prepend(painel);
+    if (relacionados.length < 2) return;
+    const painel = document.createElement('div');
+    painel.className = 'presentation-picker';
+    const titulo = document.createElement('div');
+    titulo.className = 'presentation-picker-title';
+    titulo.textContent = 'Outras apresentações de ' + med.nome_medicamento;
+    painel.appendChild(titulo);
+    const grelha = document.createElement('div');
+    grelha.className = 'presentation-grid';
+    formasDoGrupo({meds: relacionados}).forEach(forma => {
+        const linha = document.createElement('div');
+        linha.className = 'presentation-row' + (forma.meds.some(item => item._id === med._id) ? ' is-selected' : '');
+        const rotulo = document.createElement('div');
+        rotulo.className = 'presentation-form';
+        const simbolo = document.createElement('span');
+        simbolo.className = 'presentation-form-icon';
+        simbolo.setAttribute('aria-hidden', 'true');
+        const nomeForma = norm(forma.nome);
+        const desenho = nomeForma.includes('capsul') ? '<rect x="5" y="9" width="22" height="12" rx="6" transform="rotate(-45 16 15)"/><path d="m14 11 7 7"/>' : nomeForma.includes('comprimid') ? '<ellipse cx="16" cy="16" rx="11" ry="8"/><path d="m9 21 14-10"/>' : nomeForma.includes('supositor') ? '<path d="M16 4c-4 3-7 10-7 16a7 7 0 0 0 14 0c0-6-3-13-7-16Z"/>' : nomeForma.includes('xarope') || nomeForma.includes('solucao') ? '<path d="M12 5h8v4l2 3v13H10V12l2-3zM12 9h8M10 15h12"/>' : '<path d="M6 16h20M16 6v20"/><circle cx="16" cy="16" r="11"/>';
+        simbolo.innerHTML = '<svg viewBox="0 0 32 32" focusable="false">' + desenho + '</svg>';
+        const textoForma = document.createElement('span');
+        textoForma.textContent = forma.nome;
+        rotulo.append(simbolo, textoForma);
+        const opcoes = document.createElement('div');
+        opcoes.className = 'presentation-options';
+        opcoes.setAttribute('role', 'group');
+        opcoes.setAttribute('aria-label', 'Dosagens de ' + forma.nome);
+        forma.meds.forEach(item => {
+            const botao = document.createElement('button');
+            botao.type = 'button';
+            botao.className = 'presentation-option' + (item._id === med._id ? ' active' : '');
+            botao.textContent = nomeApresentacao(item, forma.meds);
+            botao.setAttribute('aria-pressed', String(item._id === med._id));
+            botao.addEventListener('click', () => selecionarMedicamento(item));
+            opcoes.appendChild(botao);
+        });
+        linha.append(rotulo, opcoes);
+        grelha.appendChild(linha);
+    });
+    painel.appendChild(grelha);
+    detalhe.querySelector('.trading-card-header').insertAdjacentElement('afterend', painel);
 }
 
 /* =========================================================
@@ -4235,7 +4238,7 @@ function criarIndicadorDispensa(med) {
     const categoria = categorias[codigo];
     if (!categoria) return '';
     const significado = categoria[0];
-    return `<span class="dispensa-etiqueta" tabindex="0" aria-label="${esc(codigo + ': ' + significado)}">${categoria[1]}<span class="dispensa-tooltip" role="tooltip">${esc(significado)}</span></span>`;
+    return `<span class="dispensa-etiqueta dispensa-${esc(codigo.toLowerCase())}" tabindex="0" aria-label="${esc(codigo + ': ' + significado)}">${categoria[1]}<span class="dispensa-tooltip" role="tooltip">${esc(significado)}</span></span>`;
 }
 
 function criarTabelaATC(med) {
@@ -4257,7 +4260,7 @@ function criarLogoLaboratorio(med) {
     const neutro = `<span class="laboratorio-neutro" role="img" aria-label="Logótipo do laboratório indisponível" title="Logótipo do laboratório indisponível"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 3h8M14 3v10L6 26a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 26 26l-8-13V3M10 22h12"/></svg><span>Laboratório</span></span>`;
     if (!valido) return neutro;
     const acessibilidade = temTitular ? ` tabindex="0" role="img" aria-label="${esc('Titular da AIM: ' + titular)}"` : '';
-    const etiqueta = temTitular ? `<span class="laboratorio-tooltip" aria-hidden="true">${esc('Titular da AIM: ' + titular)}</span>` : '';
+    const etiqueta = temTitular ? `<span class="laboratorio-tooltip" aria-hidden="true">${esc(titular)}</span>` : '';
     return `<span class="laboratorio-logo${temTitular ? ' tem-titular' : ''}"${acessibilidade}><img src="Imagens/Laboratorios/${esc(encodeURIComponent(nome))}" alt="${temTitular ? '' : 'Logótipo do laboratório'}" onerror="this.parentElement.hidden=true;this.parentElement.nextElementSibling.hidden=false">${etiqueta}</span><span class="laboratorio-fallback" hidden>${neutro}</span>`;
 }
 function mostrarDetalhes(

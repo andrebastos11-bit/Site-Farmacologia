@@ -674,3 +674,80 @@ header p{font-size:1.08rem}
   .workspace.atc-collapsed .nivel-secao > summary { min-height: clamp(58px, 7.5vh, 82px); padding: 10px 14px; }
   .workspace.atc-collapsed .section-subtitle { font-size: .78rem; }
 }
+
+/* Apresentações diretamente selecionáveis, agrupadas por forma farmacêutica. */
+.presentation-picker{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:12px 0;padding:12px 14px;border:1px solid #dce9ef;border-radius:12px;background:#f8fbfd}
+.presentation-picker-title{margin:0 0 2px;color:#153d59;font-size:.9rem}
+.presentation-row{display:grid;grid-template-columns:minmax(100px,145px) minmax(0,1fr);align-items:center;gap:6px 12px;min-width:0}
+.presentation-row .presentation-form{margin:0;color:#526d86;font-size:.8rem;overflow-wrap:anywhere}
+.presentation-options{margin:0;gap:5px}
+.presentation-option{min-height:32px;padding:5px 10px}
+.dispensa-mnsrm{background:#d6f5eb;color:#08694e}
+.dispensa-mnsrm-ef{background:#075c42;color:#fff}
+.dispensa-msrm{background:#fde9e8;color:#a12323}
+@media(max-width:600px){.presentation-row{grid-template-columns:minmax(0,1fr);gap:4px}.presentation-picker{padding:10px}}
+
+/* Compact distribution of forms and commercial packages. */
+.presentation-picker{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px 18px;align-items:start}
+.presentation-picker-title{grid-column:1 / -1}
+.presentation-row{grid-template-columns:minmax(0,1fr);gap:4px;align-content:start}
+.presentation-row .presentation-form{font-weight:700}
+.presentation-options,.workspace.atc-collapsed .presentation-options{margin:0;gap:5px}
+.presentation-packages{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-top:8px;line-height:1.35}
+.presentation-packages-label{font-weight:700;color:var(--text)}
+.presentation-packages-list{display:flex;flex-wrap:wrap;gap:4px 6px;min-width:0}
+.presentation-package{display:inline-block;padding:3px 7px;border:1px solid var(--border);border-radius:6px;background:var(--card);overflow-wrap:anywhere}
+@media(max-width:600px){.presentation-picker{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1200px){.workspace.atc-collapsed .presentation-picker{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}}
+
+/* Cartoes das formas adaptam-se a largura efetiva da ficha. */
+.presentation-picker{display:block;container-type:inline-size;padding:14px;background:#f5fafc;border-color:#d4e5ef}
+.presentation-picker-title{font-size:1rem;margin:0 0 10px;color:#0d3458}
+.presentation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.presentation-row{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;padding:10px 12px;border:1px solid #d5e5ee;border-radius:10px;background:#fbfdfe;box-shadow:0 2px 3px #26495e12}
+.presentation-row.is-selected{border-color:#00aaca;background:#e4f7fa}
+.presentation-row .presentation-form{display:flex;align-items:center;gap:8px;color:#103957;font-size:.88rem;font-weight:700;line-height:1.2}
+.presentation-form-icon{display:inline-flex;flex:0 0 25px;width:25px;height:25px;color:#0098b9}
+.presentation-form-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.presentation-options,.workspace.atc-collapsed .presentation-options{gap:6px;margin:0}
+.presentation-option,.workspace.atc-collapsed .presentation-option{min-height:34px;padding:5px 10px;font-size:.82rem;background:#fff;box-shadow:0 2px 4px #26495e16}
+.presentation-option.active,.presentation-option.active:hover{background:#087f9d;color:#fff}
+.presentation-packages{font-size:.82rem;align-items:center}
+.presentation-package{padding:4px 8px;color:#26475e;border-color:#cddfea;box-shadow:0 1px 3px #26495e12}
+@container (min-width:1050px){.presentation-grid{display:flex;flex-wrap:wrap}.presentation-row{flex:1 1 max-content}.presentation-row:has(.presentation-option:nth-child(4)){flex-grow:2}}
+@container (max-width:520px){.presentation-grid{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:951px){.workspace.atc-collapsed #detalhe-medicamento:has(> .trading-card-header) .produto-foto{height:clamp(170px,22vh,220px)}}
+.presentation-row .presentation-form>span:last-child{display:inline-block}
+.presentation-row .presentation-form>span:last-child::first-letter{text-transform:uppercase}
+.workspace.atc-collapsed .presentation-option.active,.workspace.atc-collapsed .presentation-option.active:hover{background:#087f9d;color:#fff;border-color:#087f9d}
+
+/* Acabamento proporcional em monitores largos e telemoveis. */
+@container (min-width:1050px){
+  .presentation-grid{justify-content:flex-start}
+  .presentation-row,.presentation-row:has(.presentation-option:nth-child(4)){flex:0 1 auto;max-width:min(100%,480px)}
+}
+@media (min-width:1600px){
+  .workspace.atc-collapsed #detalhe-medicamento:has(> .trading-card-header) .trading-card-header{row-gap:8px}
+  .workspace.atc-collapsed #detalhe-medicamento:has(> .trading-card-header) .produto-foto{height:190px}
+  .workspace.atc-collapsed .clinical-button{min-height:76px}
+}
+@media (max-width:600px){
+  .medicamento-topo{flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:6px}
+  .medicamento-topo h1{min-width:0;overflow-wrap:anywhere}
+  .medicamento-topo .dispensa-etiqueta{flex:0 0 auto}
+  .trading-card-header .clinical-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clinical-shortcuts .clinical-button:last-child{grid-column:1 / -1}
+}
+
+/* Compactar os cartoes sem reduzir a area de toque das dosagens. */
+.presentation-picker{padding:9px 14px}
+.presentation-picker-title{margin-bottom:6px}
+.presentation-grid{row-gap:6px}
+.presentation-row{padding:5px 10px;gap:3px}
+
+/* A arvore aberta mantem a ficha confortavel com menor espaco entre blocos. */
+@media (min-width:951px){
+  .workspace:not(.atc-collapsed) .trading-card-header{padding-top:5px;padding-bottom:5px;row-gap:3px}
+  .workspace:not(.atc-collapsed) .trading-card-header .clinical-shortcuts{margin-top:1px}
+  .workspace:not(.atc-collapsed) .presentation-picker{margin-top:6px}
+}
