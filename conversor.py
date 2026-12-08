@@ -1,6 +1,8 @@
 import json
+import os
 import re
 import sys
+import tempfile
 import pandas as pd
 
 
@@ -13,6 +15,7 @@ SAIDA = "medicamentos.json"
 # =========================================================
 
 MAPEAMENTO = {
+    "id_medrelance": "id_medrelance",
     "numero_registo": "numero_registo",
     "Nome do medicamento": "nome_medicamento",
     "Substância ativa": "substancia_ativa",
@@ -52,6 +55,7 @@ MAPEAMENTO = {
     "composicao": "composicao",
     "descricao_forma_farmaceutica": "descricao_forma_farmaceutica",
     "classificacao_dispensa": "classificacao_dispensa",
+    "Titular da AIM": "titular_aim",
     "Logótipo": "logo_laboratorio",
 }
 
@@ -109,6 +113,8 @@ def analisar_nivel(texto):
     resultado = PADRAO_NIVEL.match(texto)
 
     if not resultado:
+        if re.fullmatch(r"[A-Z][0-9A-Z]*", texto):
+            return {"codigo": texto, "nome": ""}
         return None
 
     return {
@@ -154,6 +160,7 @@ def converter():
 
     colunas_obrigatorias = (
         [
+            "id_medrelance",
             "numero_registo",
             "Nome do medicamento",
             "foto",
@@ -177,6 +184,30 @@ def converter():
             + ", ".join(em_falta)
         )
 
+    # Validar todos os IDs antes de construir ou escrever qualquer JSON.
+    erros_ids = []
+    linhas_por_id = {}
+    for indice, linha in df.iterrows():
+        if all(not limpar(valor).strip() for valor in linha):
+            continue
+        valor = linha["id_medrelance"]
+        numero_linha = indice + 2
+        if not isinstance(valor, str) or not valor:
+            erros_ids.append(f"Linha {numero_linha}: id_medrelance vazio ou não é texto.")
+        elif not re.fullmatch(r"MED-[0-9]{6}", valor):
+            erros_ids.append(f"Linha {numero_linha}: id_medrelance inválido: {valor!r}.")
+        else:
+            linhas_por_id.setdefault(valor, []).append(numero_linha)
+
+    for identificador, linhas in linhas_por_id.items():
+        if len(linhas) > 1:
+            erros_ids.append(
+                f"ID duplicado {identificador}: linhas "
+                + ", ".join(str(linha) for linha in linhas) + "."
+            )
+    if erros_ids:
+        sys.exit("ERRO - IDs inválidos:\n" + "\n".join(erros_ids))
+
 
     # =====================================================
     # COLUNAS OPCIONAIS
@@ -190,6 +221,7 @@ def converter():
         "composicao",
         "descricao_forma_farmaceutica",
         "classificacao_dispensa",
+        "Titular da AIM",
         "Logótipo"
     ]
 
@@ -210,6 +242,8 @@ def converter():
 
     registos = []
     avisos = []
+    idades_nao_disponiveis = 0
+    erros_niveis = []
 
 
     for indice, linha in df.iterrows():
@@ -248,10 +282,12 @@ def converter():
         ]
 
 
-        for k in range(1, 5):
-
-            if niveis[k - 1] is None:
-                niveis[k] = None
+        for k, coluna in enumerate(COLUNAS_NIVEIS):
+            valor_original = limpar(linha.get(coluna, "")).strip()
+            if valor_original and niveis[k] is None:
+                erros_niveis.append(
+                    f"Linha {indice + 2}, {coluna}: valor ATC não preservado: {valor_original!r}."
+                )
 
 
         registo["atc_niveis"] = niveis
@@ -322,7 +358,11 @@ def converter():
         )
 
 
-        if idade:
+        if idade == "Não Disponível":
+
+            idades_nao_disponiveis += 1
+
+        elif idade:
 
             if not idade.isdigit():
 
@@ -347,18 +387,24 @@ def converter():
     # CRIAR JSON
     # =====================================================
 
-    with open(
-        SAIDA,
-        "w",
-        encoding="utf-8"
-    ) as ficheiro:
+    if erros_niveis:
+        sys.exit("ERRO - Níveis ATC não preservados:\n" + "\n".join(erros_niveis))
 
-        json.dump(
-            registos,
-            ficheiro,
-            ensure_ascii=False,
-            indent=2
-        )
+    temporario = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=os.path.dirname(os.path.abspath(SAIDA)),
+            prefix=".medicamentos-", suffix=".tmp", delete=False
+        ) as ficheiro:
+            temporario = ficheiro.name
+            json.dump(registos, ficheiro, ensure_ascii=False, indent=2)
+            ficheiro.flush()
+            os.fsync(ficheiro.fileno())
+        os.replace(temporario, SAIDA)
+        temporario = None
+    finally:
+        if temporario is not None and os.path.exists(temporario):
+            os.unlink(temporario)
 
 
     # =====================================================
@@ -434,6 +480,11 @@ def converter():
     print(
         f"Medicamentos com idade mínima: "
         f"{total_idades}"
+    )
+
+    print(
+        f"Idades mínimas 'Não Disponível': "
+        f"{idades_nao_disponiveis}"
     )
 
     print(

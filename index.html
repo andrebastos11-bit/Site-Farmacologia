@@ -2299,11 +2299,17 @@ async function carregarDados() {
             await resposta.json();
 
 
+        const idsPermanentes = new Set();
+        for (const med of medicamentos) {
+            const id = med.id_medrelance;
+            if (typeof id !== "string" || !/^MED-[0-9]{6}$/.test(id)) throw new Error("id_medrelance ausente ou inválido: " + String(id));
+            if (idsPermanentes.has(id)) throw new Error("id_medrelance duplicado: " + id);
+            idsPermanentes.add(id);
+        }
         medicamentos.forEach(
-            (med, indice) => {
+            (med) => {
 
-                med._id =
-                    indice;
+                med._id = med.id_medrelance;
 
 
                 med._busca =
@@ -2360,7 +2366,7 @@ function construirDadosATC() {
                     med.atc_niveis ||
                     []
                 )
-                .filter(Boolean);
+                .filter((nivel, indice, lista) => nivel && lista.findIndex(outro => outro && outro.codigo === nivel.codigo) === indice);
 
 
             niveis.forEach(
@@ -2977,7 +2983,7 @@ function abrirCaminhoMedicamento(
             med.atc_niveis ||
             []
         )
-        .filter(Boolean);
+        .filter((nivel, indice, lista) => nivel && lista.findIndex(outro => outro && outro.codigo === nivel.codigo) === indice);
 
 
     niveis.forEach(
@@ -3049,16 +3055,13 @@ function abrirCaminhoMedicamento(
                     .toggle(
                         "active",
 
-                        Number(
-                            botao.dataset.medId
-                        ) ===
-                        med._id
+                        botao.dataset.medId === med._id
                     );
 
             }
         );
 
-    const selecionado = document.querySelector(`.tree-product[data-med-id="${med._id}"]`);
+    const selecionado = document.querySelector(`.tree-product[data-med-id="${CSS.escape(med._id)}"]`);
     if (selecionado) {
         const no = selecionado.closest(".atc-node");
         if (no) no.classList.add("show-products");
