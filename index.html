@@ -3479,6 +3479,7 @@ function selecionarMedicamento(
 
     adicionarSeletorApresentacoes(med);
     aplicarModeloRCM(med);
+    instalarCalculadoraBenuron(med);
 
     clearTimeout(fimNavegacaoSecao);
     navegacaoSecao = false;
@@ -3562,7 +3563,7 @@ function criarAtalhosClinicos(
             </span>
 
             <span class="clinical-label">
-                Posologia
+                ${med.id_medrelance === "MED-000724" ? "Posologia e Calculadora de Doses" : "Posologia"}
             </span>
 
             <span class="clinical-info">
@@ -4039,6 +4040,134 @@ function aplicarModeloRCM(med) {
     barra.className = "rcm-external";
     barra.innerHTML = '<strong>Consultar RCM integral</strong><span>Consulta externa oficial indisponível para esta apresentação</span><button type="button" disabled>Abrir RCM</button>';
     detalhe.querySelector(".sections").appendChild(barra);
+}
+
+// Procura exata em quartos de mL. Para cada resíduo de frascos de 150 mL
+// módulo 17, verifica o maior número e o anterior quando necessário.
+// 17 × 150 = 30 × 85: a substituição preserva o volume e reduz o total.
+function calcularCombinacaoFrascos(totalQuartos) {
+    if (typeof totalQuartos !== 'bigint' || totalQuartos <= 0n) return null;
+    const cap85=340n,cap150=600n,limite150=(totalQuartos+cap150-1n)/cap150;
+    let melhor=null;
+    for(let residuo=0n;residuo<17n;residuo++){
+        if(residuo>limite150)break;
+        const ultimo=limite150-(limite150-residuo)%17n;
+        // Se o último exceder o volume sozinho, o anterior pode ter menor sobra.
+        for (const n150 of [ultimo,ultimo-17n]) {
+            if(n150<0n)continue;
+            const restante=totalQuartos-n150*cap150;
+            const n85=restante>0n?(restante+cap85-1n)/cap85:0n;
+            const sobra=n85*cap85+n150*cap150-totalQuartos,quantidade=n85+n150;
+            if(melhor===null || sobra<melhor.sobra || (sobra===melhor.sobra && quantidade<melhor.quantidade)) melhor={n85,n150,sobra,quantidade};
+        }
+    }
+    return melhor;
+}
+
+function instalarCalculadoraBenuron(med) {
+    if (med.id_medrelance !== 'MED-000724') return;
+    const grupo = document.querySelector('#grupo-informacoes-clinicas');
+    const container = grupo.querySelector('.sub-secoes-container');
+    const secoes = [...container.querySelectorAll(':scope > .campo-sub')];
+    const nomes = {'indicacoes':'Indicações terapêuticas','posologia':'Posologia','contraindicacoes':'Contraindicações','advertencias':'Advertências e precauções','interacoes':'Interações','gravidez-aleitamento':'Fertilidade, gravidez e aleitamento','conducao-maquinas':'Condução','efeitos-indesejaveis':'Efeitos indesejáveis','sobredosagem':'Sobredosagem'};
+    const nav = document.createElement('nav'); nav.className='calculadora-indice'; nav.setAttribute('aria-label','Secções das informações clínicas');
+    const corpo = document.createElement('div'); corpo.className='calculadora-secoes';
+    grupo.ativarSecaoClinica = id => {
+        if (!secoes.some(s => s.id === id)) return;
+        secoes.forEach(s => {s.hidden = s.id !== id;});
+        nav.querySelectorAll('button').forEach(b => {const ativo=b.dataset.secao===id; b.classList.toggle('ativo',ativo); if(ativo)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+    };
+    secoes.forEach(secao => {const botao=document.createElement('button');botao.type='button';botao.dataset.secao=secao.id;botao.textContent=nomes[secao.id]||secao.id;botao.addEventListener('click',()=>grupo.ativarSecaoClinica(secao.id));nav.appendChild(botao);corpo.appendChild(secao);});
+    container.classList.add('calculadora-clinica');container.append(nav,corpo);grupo.ativarSecaoClinica('indicacoes');
+    const alvo=corpo.querySelector('#posologia');const calculadora=document.createElement('section');calculadora.className='dose-calculadora';calculadora.setAttribute('aria-label','Calculadora experimental de doses');
+    calculadora.innerHTML=`<div class="dose-titulo"><div><h3>Calculadora experimental de doses</h3><span>Ben-U-Ron xarope · 40 mg/mL</span></div><details class="dose-info"><summary aria-label="Informação posológica do RCM">i</summary><div><strong>Informação posológica — RCM</strong><p>Dose habitual: 10–20 mg/kg/toma; máximo 60 mg/kg em 24 horas. Esquemas exemplificativos: aproximadamente 15 mg/kg a cada 6 horas ou 20 mg/kg a cada 8 horas.</p><p>Doença hepática, renal ou de Gilbert pode exigir avaliação e ajuste. Em insuficiência renal grave (depuração inferior a 10 mL/min), o RCM indica intervalo mínimo de 8 horas. Evitar outros medicamentos com paracetamol. Se os sintomas persistirem ou se agravarem durante mais de 3 dias, consultar médico.</p><p>Considere contraindicações, outras fontes de paracetamol e situações que exigem ajuste individual. O volume é ajustado para o múltiplo inferior de 0,25 mL. Os pontos intermédios entre marcas de 0,5 mL são estimados visualmente; a exatidão da medição e a adequação clínica individual requerem avaliação.</p></div></details></div>
+    <p class="dose-alerta">Ferramenta experimental: cálculos matemáticos sujeitos a avaliação clínica. Não utilize como instrução de administração.</p>
+    <div class="dose-entradas"><label class="dose-peso">Peso corporal (kg)<input id="dose-peso" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 10,5"></label><label>Idade (meses)<input id="dose-idade" type="number" min="0" step="1" inputmode="numeric" placeholder="Introduza a idade"></label><fieldset><legend>Frequência de administração</legend><div class="dose-frequencias"><label><input type="radio" name="dose-freq" value="6" checked><span><strong>De 6 em 6 horas</strong><small>4 vezes por dia</small></span></label><label><input type="radio" name="dose-freq" value="8"><span><strong>De 8 em 8 horas</strong><small>3 vezes por dia</small></span></label></div></fieldset></div>
+    <label class="dose-especial">Confirmação clínica: <select id="dose-especial"><option value="">Selecione uma opção</option><option value="nao">Sem situações especiais identificadas</option><option value="sim">Existem ou são desconhecidas</option></select></label>
+    <p id="dose-erro" class="dose-erro" role="status">Introduza o peso e a idade para iniciar a simulação.</p>
+    <div id="dose-resultado" hidden><div class="dose-resultados"><div><span>Volume matemático ajustado por toma · experimental</span><strong id="dose-volume"></strong><small id="dose-mg"></small></div><div><span>Frequência de administração</span><strong id="dose-horas"></strong><small id="dose-tomas"></small></div></div><details class="dose-detalhes"><summary>Detalhes do cálculo e arredondamento</summary><p>Volume teórico sem arredondamento intermédio; volume ajustado ao múltiplo inferior de 0,25 mL. A adequação clínica e a exatidão dos pontos intermédios exigem avaliação.</p><p id="dose-teorica"></p><div id="dose-candidatos" class="dose-candidatos"></div></details><div class="dose-copiar"><div><strong>Instruções indisponíveis</strong><p id="dose-instrucao">Cópia desativada até validação clínica independente.</p><span id="dose-copia-status" role="status"></span></div><button id="dose-copiar-botao" type="button" disabled>Copiar instruções</button></div><div class="dose-frascos"><h4>Comparação das embalagens <details class="dose-info inline"><summary aria-label="Critério da simulação de embalagens">i</summary><div>A comparação usa o volume ajustado por toma, considera também combinações e não inclui perdas, preço ou custo-benefício económico. Avalie clinicamente a posologia antes de utilizar esta informação.</div></details></h4><p id="dose-base" class="dose-base" aria-live="polite"></p><p class="dose-prazo">Após abertura: 12 meses, segundo o RCM. A estimativa pressupõe utilização regular, frascos abertos quando necessários e conservação adequada; verifique a data de abertura e a validade de cada frasco.</p><label>Duração prevista (dias, opcional)<input id="dose-dias" type="number" min="1" step="1" placeholder="Opcional"></label><label id="dose-confirmacao-medica" class="dose-confirmacao-medica" hidden><input id="dose-indicacao-medica" type="checkbox"> Confirmo que existe indicação médica para duração superior a 3 dias.</label><p id="dose-duracao-aviso" role="status"></p><div id="dose-frascos-resultados"></div></div></div>`;
+    // Mantém o texto original da base antes da calculadora, mesmo quando é um marcador.
+    alvo.appendChild(calculadora);
+    const peso=calculadora.querySelector('#dose-peso'), idade=calculadora.querySelector('#dose-idade'), especial=calculadora.querySelector('#dose-especial'), dias=calculadora.querySelector('#dose-dias'), erro=calculadora.querySelector('#dose-erro'), resultado=calculadora.querySelector('#dose-resultado');
+    const confirmar=calculadora.querySelector('#dose-indicacao-medica'), blocoConfirmar=calculadora.querySelector('#dose-confirmacao-medica'), botaoCopiar=calculadora.querySelector('#dose-copiar-botao'), statusCopia=calculadora.querySelector('#dose-copia-status');
+    dias.addEventListener('input',()=>{confirmar.checked=false;});
+    function atualizar(){
+      resultado.hidden=true;botaoCopiar.disabled=true;statusCopia.textContent=''; const raw=peso.value.trim().replace(',','.');const w=Number(raw), idadeRaw=idade.value.trim(), a=Number(idadeRaw), h=Number(calculadora.querySelector('[name="dose-freq"]:checked').value);
+      if(!raw||!/^\d+(?:\.\d+)?$/.test(raw)||!Number.isFinite(w)||w<=0){erro.textContent='Introduza um peso numérico positivo.';return;}
+      if((raw.split('.')[1]||'').length>3){erro.textContent='Introduza o peso com até três casas decimais.';return;}
+      if(h!==6&&h!==8){erro.textContent='Selecione uma frequência disponível.';return;}
+      if(w<3||w>32){erro.textContent='Peso fora da tabela estudada do RCM (3 a 32 kg). Necessária avaliação clínica.';return;}
+      if(!idadeRaw||!Number.isInteger(a)||a<0){erro.textContent='Introduza a idade em meses; o peso não confirma a idade.';return;}
+      if(a<=3){erro.textContent='Idade igual ou inferior a 3 meses: não é disponibilizada simulação automática.';return;}
+      if(!especial.value){erro.textContent='Confirme a avaliação de situações especiais antes de iniciar a simulação.';return;}
+      if(especial.value!=='nao'){erro.textContent='Situação que exige avaliação clínica individual; simulação automática suspensa.';return;}
+      const n=h===6?4:3,mgTeorico=w*(h===6?15:20),vTeorico=mgTeorico/40;
+      const f=x=>Number(x.toFixed(6)).toLocaleString('pt-PT',{maximumFractionDigits:6});
+      const partes=raw.split('.'), escala=10n**BigInt((partes[1]||'').length), unidades=BigInt(partes[0]+(partes[1]||''));
+      const numerador=unidades*BigInt(h===6?15:20), denominador=escala*10n;
+      const ticksBaixo=numerador/denominador, ticksAlto=numerador%denominador===0n?ticksBaixo:ticksBaixo+1n;
+      const doseEscalada=ticksBaixo*10n*escala;
+      if(ticksBaixo<=0n || doseEscalada<10n*unidades || doseEscalada>20n*unidades || doseEscalada*BigInt(n)>60n*unidades){erro.textContent='Não existe volume elegível com esta regra; é necessária avaliação clínica.';return;}
+      const v=Number(ticksBaixo)/4,mg=Number(ticksBaixo)*10;
+      const volume=calculadora.querySelector('#dose-volume');volume.textContent=f(v)+' mL';volume.title='Valor matemático experimental; não é uma dose validada.';
+      calculadora.querySelector('#dose-mg').textContent=f(mg)+' mg por toma';calculadora.querySelector('#dose-horas').textContent='De '+h+' em '+h+' horas';calculadora.querySelector('#dose-tomas').textContent=n+' vezes por dia';
+      calculadora.querySelector('#dose-teorica').textContent='Volume teórico: '+f(vTeorico)+' mL ('+f(mgTeorico)+' mg). Volume ajustado para baixo: '+f(v)+' mL ('+f(mg)+' mg).';
+      const valores=ticksBaixo===ticksAlto?[ticksBaixo]:[ticksBaixo,ticksAlto],caixa=calculadora.querySelector('#dose-candidatos');caixa.replaceChildren();
+      valores.forEach(ticks=>{const x=Number(ticks)/4,dose=ticks*10n*escala;const ok=ticks>0n && dose>=10n*unidades && dose<=20n*unidades && dose*BigInt(n)<=60n*unidades;const item=document.createElement('div');item.className='dose-candidato'+(ok?'':' excluido');item.textContent=f(x)+' mL · '+(ticks%2n===0n?'marca de 0,5 mL':'ponto intermédio estimado')+' · '+(ok?'dentro dos limites numéricos':'excluído: ultrapassa limites');caixa.appendChild(item);});
+      const d=dias.value.trim(),nd=Number(d),aviso=calculadora.querySelector('#dose-duracao-aviso'),frascos=calculadora.querySelector('#dose-frascos-resultados');aviso.textContent='';frascos.replaceChildren();
+      const formatoValido=!d||(Number.isSafeInteger(nd)&&nd>=1);
+      blocoConfirmar.hidden=!(d&&formatoValido&&nd>3);
+      const duracaoValida=formatoValido&&(!d||nd<=3||confirmar.checked);
+      if(!formatoValido)aviso.textContent='Introduza um número inteiro positivo de dias representável com segurança.';
+      else if(d&&nd>3)aviso.textContent=confirmar.checked?'Duração superior a 3 dias: requer acompanhamento médico.':'Duração superior a 3 dias: requer acompanhamento médico e confirmação da indicação.';
+      erro.textContent='';
+      calculadora.querySelector('#dose-instrucao').textContent='Cópia desativada até validação clínica independente.';
+      const baseNumerador=ticksBaixo, baseDenominador=4n;
+      calculadora.querySelector('#dose-base').textContent='Base matemática experimental: '+f(v)+' mL por toma ('+f(mg)+' mg); sujeita a avaliação clínica.';
+      // Sem datas de abertura, só comparar quando um frasco é consumido em
+      // menos de 365 dias com administrações regulares. Não converte 12 meses
+      // em data de validade nem afirma conhecer as condições de conservação.
+      const tomasMaximasPorFrasco=(150n*baseDenominador)/baseNumerador;
+      if(tomasMaximasPorFrasco>BigInt(n)*365n){
+        const alertaPrazo=document.createElement('p');alertaPrazo.textContent='Não é possível verificar o prazo de 12 meses após abertura com os dados disponíveis; a comparação de embalagens está suspensa.';frascos.appendChild(alertaPrazo);resultado.hidden=false;return;
+      }
+      const totalComparado=d&&duracaoValida?baseNumerador*BigInt(n)*BigInt(nd):null;
+      const sobrasComparadas=totalComparado===null?null:[85,150].map(tam=>{const capacidade=BigInt(tam)*baseDenominador;const quantidade=(totalComparado+capacidade-1n)/capacidade;return quantidade*capacidade-totalComparado;});
+      const menorSobra=sobrasComparadas===null?null:(sobrasComparadas[0]<sobrasComparadas[1]?sobrasComparadas[0]:sobrasComparadas[1]);
+      [85,150].forEach((tam,indice)=>{
+        const capacidade=BigInt(tam)*baseDenominador;
+        const tomas=Number(capacidade/baseNumerador);
+        const card=document.createElement('article');card.className='dose-frasco-card';
+        const titulo=document.createElement('strong');titulo.textContent='Frasco de '+tam+' mL';card.appendChild(titulo);
+        if(menorSobra!==null && sobrasComparadas[indice]===menorSobra){const badge=document.createElement('span');badge.className='dose-menor-desperdicio';badge.textContent='Menor desperdício entre opções individuais · estimativa';card.appendChild(badge);}
+        if(d&&duracaoValida){
+          const totalNumerador=baseNumerador*BigInt(n)*BigInt(nd);
+          const quantidade=(totalNumerador+capacidade-1n)/capacidade;
+          const sobra=Number(quantidade*capacidade-totalNumerador)/Number(baseDenominador);
+          const destaque=document.createElement('div');destaque.className='dose-frasco-tomas';destaque.textContent=quantidade+' '+(quantidade===1n?'frasco necessário':'frascos necessários');card.appendChild(destaque);
+          const cobertura=document.createElement('p');cobertura.className='dose-cobertura';cobertura.textContent=quantidade===1n?'Um frasco cobre a duração definida.':'Um frasco não cobre a duração definida.';card.appendChild(cobertura);
+          const restante=document.createElement('p');restante.className='dose-frasco-sobra';restante.textContent='Volume restante: '+f(sobra)+' mL';card.appendChild(restante);
+        }
+        const diasCompletos=Math.floor(tomas/n), tomasAdicionais=tomas%n;
+        const descricao= diasCompletos+' '+(diasCompletos===1?'dia completo':'dias completos')+(tomasAdicionais?' e mais '+tomasAdicionais+' '+(tomasAdicionais===1?'toma':'tomas'):'');
+        const resumo=document.createElement('p');resumo.className='dose-frasco-sobra';resumo.textContent=tomas+' tomas completas · duração estimada: '+descricao;card.appendChild(resumo);
+        const nota=document.createElement('small');nota.textContent='Estimativa de volume; não considera preço.';card.appendChild(nota);frascos.appendChild(card);
+      });
+      if(totalComparado!==null){
+        const melhor=calcularCombinacaoFrascos(totalComparado);
+        const partesCombinacao=[];
+        if(melhor.n85)partesCombinacao.push(melhor.n85+' '+(melhor.n85===1n?'frasco':'frascos')+' de 85 mL');
+        if(melhor.n150)partesCombinacao.push(melhor.n150+' '+(melhor.n150===1n?'frasco':'frascos')+' de 150 mL');
+        const bloco=document.createElement('div');bloco.className='dose-combinacao';
+        const titulo=document.createElement('strong');titulo.textContent='Combinação com menor desperdício estimado';
+        const descricao=document.createElement('p');descricao.textContent=partesCombinacao.join(' + ');
+        const nota=document.createElement('small');nota.textContent='Excedente estimado: '+f(Number(melhor.sobra)/4)+' mL · não considera preço nem perdas. Estimativa de volume: não recomenda compra nem valida a duração do tratamento.';
+        bloco.append(titulo,descricao,nota);frascos.appendChild(bloco);
+      }
+      if(d&&duracaoValida){const total=baseNumerador*BigInt(n)*BigInt(nd), inteiro=total/baseDenominador, fracao=total%baseDenominador;const totalTexto=inteiro.toString()+(fracao?','+(fracao*25n).toString().padStart(2,'0').replace(/0$/,''):'');const p=document.createElement('p');p.className='dose-total-simulacao';p.textContent='Volume total calculado: '+totalTexto+' mL. Comparação apenas de desperdício; não considera preço.';frascos.appendChild(p);}
+      resultado.hidden=false;
+    }
+    calculadora.addEventListener('input',atualizar);calculadora.addEventListener('change',atualizar);[idade,dias].forEach(e=>e.addEventListener('wheel',ev=>{if(document.activeElement===e)ev.preventDefault()},{passive:false}));
 }
 
 function criarListaExcipientes(
@@ -4973,7 +5102,7 @@ function irParaSecao(
 
 
     if (!elemento) return;
-
+    document.getElementById("grupo-informacoes-clinicas")?.ativarSecaoClinica?.(id);
 
     const details =
         elemento.closest(
